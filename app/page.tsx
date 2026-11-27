@@ -40,7 +40,7 @@ const EDUCATION: Education[] = [
     school: "University of Antique",
     program: "BS in Information Technology",
     years: "2022 — Present",
-    address: "University of Antique Main Campus, Sibalom, Antique",
+    address: "Sibalom, Antique",
     description:
       "Focusing on full-stack web development, software architectural patterns, and capstone research. Leading development on thesis management systems and campus event portals.",
 

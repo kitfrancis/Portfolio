@@ -22,13 +22,14 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kitfrancisbesa.me"),
   title: {
-    default: "Kit Francis Besa | Software Engineering Student",
+    default: "Kit Francis Besa | Full-Stack Developer",
     template: "%s | Kit Francis Besa",
   },
   description:
-    "Kit Francis Besa is a software engineering student at the University of Antique. See his projects, tech stack and contact details.",
+    "Kit Francis Besa is a student at the University of Antique. See his projects, tech stack and contact details.",
+    alternates: { canonical: "https://www.kitfrancisbesa.me" },
   openGraph: {
-    title: "Kit Francis Besa | Software Engineering Student",
+    title: "Kit Francis Besa | Full-Stack Developer",
     description: "Portfolio of Kit Francis Besa, University of Antique.",
     siteName: "Kit Francis Besa",
     type: "profile",
