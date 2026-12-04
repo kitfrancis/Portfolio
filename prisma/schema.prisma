@@ -99,6 +99,10 @@ model Bio {
   name      String
   bio       String
   imageUrl  String?
+  seoTitle       String @default("")
+  seoDescription String @default("")
+  ogTitle        String @default("")
+  ogDescription  String @default("")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

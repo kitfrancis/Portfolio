@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/ui/theme-provider";
 import ThemeProviderWrapper from "@/components/ui/ThemeProviderWrapper";
 import { Toaster } from "@/components/ui/sonner";
 import ViewTracker from "./components/ViewTracker";
+import prisma from "@/lib/db";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,22 +20,35 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.kitfrancisbesa.me"),
-  title: {
-    default: "Kit Francis Besa | Full-Stack Developer",
-    template: "%s | Kit Francis Besa",
-  },
-  description:
-    "Kit Francis Besa is a student at the University of Antique. See his projects, tech stack and contact details.",
+export async function generateMetadata(): Promise<Metadata> {
+  let profile = null;
+  try {
+    profile = await prisma.bio.findFirst();
+  } catch (error) {
+    console.error("Failed to load metadata:", error);
+  }
+
+  const title = profile?.seoTitle || "Kit Francis Besa | Full-Stack Developer";
+  const description =
+    profile?.seoDescription ||
+    "Kit Francis Besa is a student at the University of Antique. See his projects, tech stack and contact details.";
+  const ogTitle = profile?.ogTitle || title;
+  const ogDescription =
+    profile?.ogDescription || "Portfolio of Kit Francis Besa, University of Antique.";
+
+  return {
+    metadataBase: new URL("https://www.kitfrancisbesa.me"),
+    title: { default: title, template: "%s" },
+    description,
     alternates: { canonical: "https://www.kitfrancisbesa.me" },
-  openGraph: {
-    title: "Kit Francis Besa | Full-Stack Developer",
-    description: "Portfolio of Kit Francis Besa, University of Antique.",
-    siteName: "Kit Francis Besa",
-    type: "profile",
-  },
-};
+    openGraph: {
+      title: ogTitle,
+      description: ogDescription,
+      siteName: "Kit Francis Besa",
+      type: "profile",
+    },
+  };
+}
 
 export default function RootLayout({
   children,

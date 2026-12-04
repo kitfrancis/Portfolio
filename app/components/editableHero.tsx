@@ -139,6 +139,10 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
 
   const [bioText, setBioText] = useState(bio);
   const [name, setName] = useState(initialName);
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoDescription, setSeoDescription] = useState("");
+  const [ogTitle, setOgTitle] = useState("");
+  const [ogDescription, setOgDescription] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [imagePreview, setImagePreview] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -196,6 +200,10 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
     if (bioData && !bioData.error) {
       setBioText(bioData.bio || "");
       setName(bioData.name || "");
+      setSeoTitle(bioData.seoTitle || "");
+      setSeoDescription(bioData.seoDescription || "");
+      setOgTitle(bioData.ogTitle || "");
+      setOgDescription(bioData.ogDescription || "");
       setImageUrl(bioData.imageUrl || "");
       setImagePreview(bioData.imageUrl || "");
     }
@@ -240,17 +248,30 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   };
 
   const saveBio = async () => {
-    const res = await fetch("/api/bio", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, bio: bioText, imageUrl }),
-    });
-    if (!res.ok) {
-      toast.error("Failed to save bio");
-      return;
+    try {
+      const res = await fetch("/api/bio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          bio: bioText,
+          imageUrl,
+          seoTitle,
+          seoDescription,
+          ogTitle,
+          ogDescription,
+        }),
+      });
+      if (!res.ok) {
+        const result = await res.json().catch(() => null);
+        toast.error(result?.error || `Failed to save bio (${res.status})`);
+        return;
+      }
+      toast.success("Bio saved!");
+      router.refresh();
+    } catch {
+      toast.error("Could not reach the server. Check your connection and try again.");
     }
-    toast.success("Bio saved!");
-    router.refresh();
   };
 
   const saveImage = async () => {
@@ -263,7 +284,15 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
       const res = await fetch("/api/bio", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, bio: bioText, imageUrl }),
+        body: JSON.stringify({
+          name,
+          bio: bioText,
+          imageUrl,
+          seoTitle,
+          seoDescription,
+          ogTitle,
+          ogDescription,
+        }),
       });
       if (!res.ok) throw new Error("save failed");
       toast.success("Profile picture updated!");
@@ -603,6 +632,40 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                   className={`${field} h-32 resize-none`}
                   value={bioText}
                   onChange={(e) => setBioText(e.target.value)}
+                />
+                <hr />
+                <p className={labelClass}>Search metadata</p>
+                <label htmlFor="seo-title" className={labelClass}>Browser title</label>
+                <input
+                  id="seo-title"
+                  className={field}
+                  placeholder="Kit Francis Besa | Full-Stack Developer"
+                  value={seoTitle}
+                  onChange={(e) => setSeoTitle(e.target.value)}
+                />
+                <label htmlFor="seo-description" className={labelClass}>Search description</label>
+                <textarea
+                  id="seo-description"
+                  className={`${field} h-20 resize-none`}
+                  placeholder="Short description shown in search results"
+                  value={seoDescription}
+                  onChange={(e) => setSeoDescription(e.target.value)}
+                />
+                <label htmlFor="og-title" className={labelClass}>Social share title</label>
+                <input
+                  id="og-title"
+                  className={field}
+                  placeholder="Kit Francis Besa | Full-Stack Developer"
+                  value={ogTitle}
+                  onChange={(e) => setOgTitle(e.target.value)}
+                />
+                <label htmlFor="og-description" className={labelClass}>Social share description</label>
+                <textarea
+                  id="og-description"
+                  className={`${field} h-20 resize-none`}
+                  placeholder="Description used by Facebook, Discord and other social sites"
+                  value={ogDescription}
+                  onChange={(e) => setOgDescription(e.target.value)}
                 />
                 <Button onClick={saveBio}>Save bio</Button>
               </TabsContent>

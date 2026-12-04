@@ -19,7 +19,15 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     // Only accept the fields this site actually uses
-    const data = { name: body.name, bio: body.bio, imageUrl: body.imageUrl };
+    const data = {
+      name: body.name,
+      bio: body.bio,
+      imageUrl: body.imageUrl,
+      seoTitle: typeof body.seoTitle === "string" ? body.seoTitle : "",
+      seoDescription: typeof body.seoDescription === "string" ? body.seoDescription : "",
+      ogTitle: typeof body.ogTitle === "string" ? body.ogTitle : "",
+      ogDescription: typeof body.ogDescription === "string" ? body.ogDescription : "",
+    };
     const existing = await prisma.bio.findFirst();
 
     if (existing) {
@@ -31,6 +39,17 @@ export async function POST(req: Request) {
     return NextResponse.json(created);
   } catch (error) {
     console.error("POST /api/bio failed:", error);
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "P2022"
+    ) {
+      return NextResponse.json(
+        { error: "The database is missing the metadata columns. Apply the latest Prisma migration and restart the app." },
+        { status: 500 }
+      );
+    }
     return NextResponse.json({ error: "Failed to save bio" }, { status: 500 });
   }
 }
