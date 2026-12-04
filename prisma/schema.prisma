@@ -143,6 +143,24 @@ model Education {
   @@map("education")
 }
 
+model Certification {
+  id           String   @id @default(uuid())
+  title        String
+  issuer       String
+  issueDate    String
+  expiryDate   String?
+  credentialId String?
+  credentialUrl String?
+  description  String   @default("")
+  skills       String[] @default([])
+  imageUrl     String?
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("certification")
+}
+
 model PageView {
   id        String   @id @default(uuid())
   path      String

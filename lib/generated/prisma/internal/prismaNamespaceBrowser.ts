@@ -61,6 +61,7 @@ export const ModelName = {
   Bio: 'Bio',
   Experience: 'Experience',
   Education: 'Education',
+  Certification: 'Certification',
   PageView: 'PageView',
   VisitorDay: 'VisitorDay'
 } as const
@@ -223,6 +224,25 @@ export const EducationScalarFieldEnum = {
 } as const
 
 export type EducationScalarFieldEnum = (typeof EducationScalarFieldEnum)[keyof typeof EducationScalarFieldEnum]
+
+
+export const CertificationScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  issuer: 'issuer',
+  issueDate: 'issueDate',
+  expiryDate: 'expiryDate',
+  credentialId: 'credentialId',
+  credentialUrl: 'credentialUrl',
+  description: 'description',
+  skills: 'skills',
+  imageUrl: 'imageUrl',
+  featured: 'featured',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CertificationScalarFieldEnum = (typeof CertificationScalarFieldEnum)[keyof typeof CertificationScalarFieldEnum]
 
 
 export const PageViewScalarFieldEnum = {

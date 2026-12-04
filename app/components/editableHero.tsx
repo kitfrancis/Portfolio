@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "@/lib/auth-client";
 import { sortExperience } from "@/lib/SortExperience";
+import NextImage from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -53,6 +54,20 @@ type EducationItem = {
   sortOrder: number;
 };
 
+type CertificationItem = {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  expiryDate: string | null;
+  credentialId: string | null;
+  credentialUrl: string | null;
+  description: string;
+  skills: string[];
+  imageUrl: string | null;
+  featured: boolean;
+};
+
 const emptyExperience = {
   type: "",
   title: "",
@@ -73,6 +88,19 @@ const emptyEducation = {
   description: "",
   expandLabel: "",
   expandItemsText: "",
+};
+
+const emptyCertification = {
+  title: "",
+  issuer: "",
+  issueDate: "",
+  expiryDate: "",
+  credentialId: "",
+  credentialUrl: "",
+  description: "",
+  skillsText: "",
+  imageUrl: "",
+  featured: false,
 };
 
 // Shared look for every input in the edit dialog
@@ -135,6 +163,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const projectFileRef = useRef<HTMLInputElement>(null);
+  const certificationFileRef = useRef<HTMLInputElement>(null);
   const projectFormRef = useRef<HTMLParagraphElement>(null);
 
   const [bioText, setBioText] = useState(bio);
@@ -173,6 +202,11 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   const [editingEducationId, setEditingEducationId] = useState<string | null>(null);
   const [savingEducation, setSavingEducation] = useState(false);
 
+  const [certifications, setCertifications] = useState<CertificationItem[]>([]);
+  const [certificationForm, setCertificationForm] = useState(emptyCertification);
+  const [editingCertificationId, setEditingCertificationId] = useState<string | null>(null);
+  const [savingCertification, setSavingCertification] = useState(false);
+
   useEffect(() => {
     setBioText(bio);
     setName(initialName);
@@ -184,19 +218,21 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   }, [open, session]);
 
   const fetchAll = async () => {
-    const [fe, be, proj, bioData, exp, edu] = await Promise.all([
+    const [fe, be, proj, bioData, exp, edu, certs] = await Promise.all([
       getJson("/api/frontend-stack"),
       getJson("/api/backend-stack"),
       getJson("/api/projects"),
       getJson("/api/bio"),
       getJson("/api/experience"),
       getJson("/api/education"),
+      getJson("/api/certifications"),
     ]);
     setFrontendStacks(cleanList<Stack>(fe));
     setBackendStacks(cleanList<Stack>(be));
     setProjects(cleanList<Project>(proj));
     setExperiences(sortExperience(cleanList<ExperienceItem>(exp)));
     setEducation(cleanList<EducationItem>(edu).sort((a, b) => a.sortOrder - b.sortOrder));
+    setCertifications(cleanList<CertificationItem>(certs));
     if (bioData && !bioData.error) {
       setBioText(bioData.bio || "");
       setName(bioData.name || "");
@@ -585,6 +621,121 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
     router.refresh();
   };
 
+  const resetCertificationForm = () => {
+    setCertificationForm(emptyCertification);
+    setEditingCertificationId(null);
+  };
+
+  const startEditCertification = (item: CertificationItem) => {
+    setEditingCertificationId(item.id);
+    setCertificationForm({
+      title: item.title,
+      issuer: item.issuer,
+      issueDate: item.issueDate,
+      expiryDate: item.expiryDate || "",
+      credentialId: item.credentialId || "",
+      credentialUrl: item.credentialUrl || "",
+      description: item.description || "",
+      skillsText: item.skills.join(", "),
+      imageUrl: item.imageUrl || "",
+      featured: item.featured,
+    });
+  };
+
+  const handleCertificationFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Certificate image must be under 5MB");
+      return;
+    }
+    try {
+      const imageUrl = await compressImage(file);
+      setCertificationForm((form) => ({ ...form, imageUrl }));
+    } catch {
+      toast.error("Could not read that certificate image");
+    }
+  };
+
+  const saveCertification = async () => {
+    const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
+    if (
+      !certificationForm.title.trim() ||
+      !certificationForm.issuer.trim() ||
+      !monthPattern.test(certificationForm.issueDate)
+    ) {
+      toast.error("Title, issuer and a valid issue month are required");
+      return;
+    }
+    if (certificationForm.expiryDate && !monthPattern.test(certificationForm.expiryDate)) {
+      toast.error("Expiry month must use YYYY-MM format");
+      return;
+    }
+    if (
+      certificationForm.expiryDate &&
+      certificationForm.expiryDate < certificationForm.issueDate
+    ) {
+      toast.error("Expiry month cannot be before the issue month");
+      return;
+    }
+
+    setSavingCertification(true);
+    try {
+      const editing = editingCertificationId;
+      const res = await fetch(
+        editing ? `/api/certifications/${editing}` : "/api/certifications",
+        {
+          method: editing ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: certificationForm.title,
+            issuer: certificationForm.issuer,
+            issueDate: certificationForm.issueDate,
+            expiryDate: certificationForm.expiryDate,
+            credentialId: certificationForm.credentialId,
+            credentialUrl: certificationForm.credentialUrl,
+            description: certificationForm.description,
+            skills: certificationForm.skillsText.split(",").map((skill) => skill.trim()).filter(Boolean),
+            imageUrl: certificationForm.imageUrl,
+            featured: certificationForm.featured,
+          }),
+        }
+      );
+      const saved = await res.json().catch(() => null);
+      if (!res.ok || !saved?.id) {
+        toast.error(saved?.error || "Failed to save certification");
+        return;
+      }
+      setCertifications((prev) =>
+        (editing
+          ? prev.map((item) => (item.id === saved.id ? saved : item))
+          : [saved, ...prev.filter((item) => item.id !== saved.id)]
+        ).sort((a, b) => b.issueDate.localeCompare(a.issueDate))
+      );
+      resetCertificationForm();
+      toast.success(editing ? "Certification updated!" : "Certification added!");
+      if (editing) setOpen(false);
+      router.refresh();
+    } catch {
+      toast.error("Failed to save certification");
+    } finally {
+      setSavingCertification(false);
+    }
+  };
+
+  const deleteCertification = async (id: string) => {
+    const res = await fetch(`/api/certifications/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      toast.error("Failed to delete certification");
+      return;
+    }
+    setCertifications((prev) => prev.filter((item) => item.id !== id));
+    if (editingCertificationId === id) resetCertificationForm();
+    toast.success("Certification deleted!");
+    router.refresh();
+  };
+
   return (
     <>
       <div>
@@ -619,6 +770,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                   <TabsTrigger value="projects" className="shrink-0">Projects</TabsTrigger>
                   <TabsTrigger value="education" className="shrink-0">Academic journey</TabsTrigger>
                   <TabsTrigger value="experience" className="shrink-0">Experience</TabsTrigger>
+                  <TabsTrigger value="certifications" className="shrink-0">Certificates</TabsTrigger>
                 </TabsList>
               </div>
 
@@ -984,6 +1136,183 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                         </button>
                         <button
                           onClick={() => deleteEducation(item.id)}
+                          className="font-mono text-xs text-red-500 transition hover:text-red-400"
+                        >
+                          Delete
+                        </button>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </TabsContent>
+
+              {/* Certificates Tab */}
+              <TabsContent value="certifications" className="mt-4 flex min-w-0 flex-col gap-4">
+                <p className={labelClass}>
+                  {editingCertificationId ? "Edit certificate" : "Add certificate"}
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    className={field}
+                    placeholder="Certificate title"
+                    aria-label="Certificate title"
+                    value={certificationForm.title}
+                    onChange={(e) => setCertificationForm((form) => ({ ...form, title: e.target.value }))}
+                  />
+                  <input
+                    className={field}
+                    placeholder="Issuing organization"
+                    aria-label="Issuing organization"
+                    value={certificationForm.issuer}
+                    onChange={(e) => setCertificationForm((form) => ({ ...form, issuer: e.target.value }))}
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className={`${labelClass} flex flex-col gap-2`}>
+                    Issue month
+                    <input
+                      type="month"
+                      className={field}
+                      aria-label="Issue month"
+                      value={certificationForm.issueDate}
+                      onChange={(e) => setCertificationForm((form) => ({ ...form, issueDate: e.target.value }))}
+                    />
+                  </label>
+                  <label className={`${labelClass} flex flex-col gap-2`}>
+                    Expiry month (optional)
+                    <input
+                      type="month"
+                      className={field}
+                      aria-label="Expiry month"
+                      value={certificationForm.expiryDate}
+                      onChange={(e) => setCertificationForm((form) => ({ ...form, expiryDate: e.target.value }))}
+                    />
+                  </label>
+                </div>
+                <input
+                  className={field}
+                  placeholder="Credential ID (optional)"
+                  aria-label="Credential ID"
+                  value={certificationForm.credentialId}
+                  onChange={(e) => setCertificationForm((form) => ({ ...form, credentialId: e.target.value }))}
+                />
+                <input
+                  className={field}
+                  type="url"
+                  placeholder="Credential verification URL (optional)"
+                  aria-label="Credential verification URL"
+                  value={certificationForm.credentialUrl}
+                  onChange={(e) => setCertificationForm((form) => ({ ...form, credentialUrl: e.target.value }))}
+                />
+                <textarea
+                  className={`${field} h-20 resize-none`}
+                  placeholder="Description (optional)"
+                  aria-label="Certificate description"
+                  value={certificationForm.description}
+                  onChange={(e) => setCertificationForm((form) => ({ ...form, description: e.target.value }))}
+                />
+                <input
+                  className={field}
+                  placeholder="Skills, comma separated (optional)"
+                  aria-label="Certificate skills"
+                  value={certificationForm.skillsText}
+                  onChange={(e) => setCertificationForm((form) => ({ ...form, skillsText: e.target.value }))}
+                />
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={certificationForm.featured}
+                    onChange={(e) => setCertificationForm((form) => ({ ...form, featured: e.target.checked }))}
+                  />
+                  Feature this certificate
+                </label>
+
+                <div className="flex flex-col gap-2">
+                  <span className={labelClass}>Certificate image (optional)</span>
+                  {certificationForm.imageUrl && (
+                    <div className="relative aspect-video overflow-hidden rounded-lg border">
+                      <NextImage
+                        src={certificationForm.imageUrl}
+                        alt="Certificate preview"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 440px"
+                        unoptimized
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
+                  <input
+                    ref={certificationFileRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    onChange={handleCertificationFileChange}
+                  />
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => certificationFileRef.current?.click()}
+                    >
+                      {certificationForm.imageUrl ? "Change image" : "Choose image"}
+                    </Button>
+                    {certificationForm.imageUrl && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setCertificationForm((form) => ({ ...form, imageUrl: "" }))}
+                      >
+                        Remove image
+                      </Button>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">JPG, PNG or WEBP · Max 5MB</p>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button onClick={saveCertification} disabled={savingCertification} className="flex-1">
+                    {savingCertification
+                      ? "Saving..."
+                      : editingCertificationId
+                        ? "Save changes"
+                        : "Add certificate"}
+                  </Button>
+                  {editingCertificationId && (
+                    <Button variant="outline" onClick={resetCertificationForm}>
+                      Cancel
+                    </Button>
+                  )}
+                </div>
+
+                <hr />
+                <p className={labelClass}>Existing certificates</p>
+                <div className="flex flex-col gap-2">
+                  {certifications.length === 0 && (
+                    <p className="text-sm text-muted-foreground">No certificates added yet.</p>
+                  )}
+                  {certifications.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`flex min-w-0 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm ${
+                        editingCertificationId === item.id ? "border-cyan-500" : ""
+                      }`}
+                    >
+                      <span className="min-w-0 truncate">
+                        {item.title}
+                        <span className="ml-2 font-mono text-xs text-muted-foreground">
+                          {item.issuer} · {item.issueDate}
+                        </span>
+                      </span>
+                      <span className="flex shrink-0 gap-3">
+                        <button
+                          onClick={() => startEditCertification(item)}
+                          className="font-mono text-xs text-cyan-600 transition hover:text-cyan-500 dark:text-cyan-400"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => deleteCertification(item.id)}
                           className="font-mono text-xs text-red-500 transition hover:text-red-400"
                         >
                           Delete

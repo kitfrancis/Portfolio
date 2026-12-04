@@ -92,6 +92,11 @@ export type Experience = Prisma.ExperienceModel
  */
 export type Education = Prisma.EducationModel
 /**
+ * Model Certification
+ * 
+ */
+export type Certification = Prisma.CertificationModel
+/**
  * Model PageView
  * 
  */

@@ -60,8 +60,8 @@ export default function CertificationList({ certifications }: { certifications: 
     return (
       <div className="border-t border-cyan-600 py-16 text-center">
         <Award className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
-        <p className="mt-4 font-medium">No certifications yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">Check back soon.</p>
+        <p className="mt-4 font-medium">No certificates yet</p>
+        <p className="mt-1 text-sm text-muted-foreground">Certificates will appear here after they are added.</p>
       </div>
     );
   }
@@ -194,6 +194,7 @@ export default function CertificationList({ certifications }: { certifications: 
                         fill
                         sizes="240px"
                         className="object-cover"
+                        unoptimized
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center text-muted-foreground/40">
