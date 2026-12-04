@@ -109,16 +109,42 @@ const sectionLabel = "mb-7 flex items-center gap-3 font-mono text-xs uppercase t
 const rule = "h-px flex-1 bg-border";
 
 export default async function Home() {
-  const [bio, frontendStacks, backendStacks, projects, experience] = await Promise.all([
+  const [bio, frontendStacks, backendStacks, projects, experience, education] = await Promise.all([
     safe("bio", prisma.bio.findMany({ orderBy: { createdAt: "desc" } })),
     safe("frontend", prisma.frontendStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("backend", prisma.backendStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("projects", prisma.project.findMany({ orderBy: { createdAt: "desc" }, take: 3 })),
     safe("experience", prisma.experience.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("education", prisma.education.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] })),
   ]);
 
   const profilepic = bio[0];
   const sortedExperience = sortExperience(experience);
+  if (education.length === 0) {
+    try {
+      await prisma.education.createMany({
+        data: EDUCATION.map((item, sortOrder) => ({
+          level: item.level,
+          levelClass: item.levelClass,
+          school: item.school,
+          program: item.program,
+          years: item.years,
+          address: item.address ?? "",
+          description: item.description,
+          expandLabel: item.expandLabel ?? "",
+          expandItems: item.expandItems ?? [],
+          sortOrder,
+        })),
+        skipDuplicates: true,
+      });
+      education.push(...await prisma.education.findMany({
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+      }));
+    } catch (error) {
+      console.error("DB education seed failed", error);
+    }
+  }
+  const academicJourney = education.length > 0 ? education : EDUCATION;
   const groups = [
     { title: "Frontend", items: frontendStacks },
     { title: "Backend & database", items: backendStacks },
@@ -307,7 +333,7 @@ export default async function Home() {
 
             <ol className="relative space-y-6">
               <span aria-hidden className="absolute bottom-0 left-[13px] top-2 w-px bg-border" />
-              {EDUCATION.map((e, i) => (
+              {academicJourney.map((e, i) => (
                 <li key={e.school} className="relative pl-11">
                   <span
                     className={`absolute left-0 top-5 flex h-7 w-7 items-center justify-center rounded-full border-2 bg-background font-mono text-xs ${
@@ -341,19 +367,6 @@ export default async function Home() {
                     <p className="mt-4 border-t pt-4 text-sm leading-relaxed text-muted-foreground">
                       {e.description}
                     </p>
-
-                    {e.details && (
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {e.details.map((d) => (
-                          <div key={d.label} className="rounded-lg border bg-background/50 p-3">
-                            <p className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
-                              {d.icon} {d.label}
-                            </p>
-                            <p className="mt-1.5 text-sm">{d.value}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
 
                     {e.expandItems && (
                       <details className="group mt-4">
@@ -411,20 +424,6 @@ export default async function Home() {
           </div>
         </footer>
       </div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Kit Francis Besa",
-            url: "https://www.kitfrancisbesa.me",
-            jobTitle: "Software Engineering Student",
-            alumniOf: { "@type": "CollegeOrUniversity", name: "University of Antique" },
-            sameAs: SOCIALS.map((s) => s.href),
-          }),
-        }}
-      />
     </main>
   );
 }

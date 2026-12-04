@@ -39,6 +39,20 @@ type ExperienceItem = {
   stack: string[];
 };
 
+type EducationItem = {
+  id: string;
+  level: string;
+  levelClass: string;
+  school: string;
+  program: string;
+  years: string;
+  address: string;
+  description: string;
+  expandLabel: string;
+  expandItems: string[];
+  sortOrder: number;
+};
+
 const emptyExperience = {
   type: "",
   title: "",
@@ -48,6 +62,17 @@ const emptyExperience = {
   summary: "",
   highlightsText: "",
   stackText: "",
+};
+
+const emptyEducation = {
+  level: "College",
+  school: "",
+  program: "",
+  years: "",
+  address: "",
+  description: "",
+  expandLabel: "",
+  expandItemsText: "",
 };
 
 // Shared look for every input in the edit dialog
@@ -139,6 +164,11 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   const [editingExpId, setEditingExpId] = useState<string | null>(null);
   const [savingExp, setSavingExp] = useState(false);
 
+  const [education, setEducation] = useState<EducationItem[]>([]);
+  const [educationForm, setEducationForm] = useState(emptyEducation);
+  const [editingEducationId, setEditingEducationId] = useState<string | null>(null);
+  const [savingEducation, setSavingEducation] = useState(false);
+
   useEffect(() => {
     setBioText(bio);
     setName(initialName);
@@ -150,17 +180,19 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   }, [open, session]);
 
   const fetchAll = async () => {
-    const [fe, be, proj, bioData, exp] = await Promise.all([
+    const [fe, be, proj, bioData, exp, edu] = await Promise.all([
       getJson("/api/frontend-stack"),
       getJson("/api/backend-stack"),
       getJson("/api/projects"),
       getJson("/api/bio"),
       getJson("/api/experience"),
+      getJson("/api/education"),
     ]);
     setFrontendStacks(cleanList<Stack>(fe));
     setBackendStacks(cleanList<Stack>(be));
     setProjects(cleanList<Project>(proj));
     setExperiences(sortExperience(cleanList<ExperienceItem>(exp)));
+    setEducation(cleanList<EducationItem>(edu).sort((a, b) => a.sortOrder - b.sortOrder));
     if (bioData && !bioData.error) {
       setBioText(bioData.bio || "");
       setName(bioData.name || "");
@@ -445,6 +477,85 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
     router.refresh();
   };
 
+  const resetEducationForm = () => {
+    setEducationForm(emptyEducation);
+    setEditingEducationId(null);
+  };
+
+  const startEditEducation = (item: EducationItem) => {
+    setEditingEducationId(item.id);
+    setEducationForm({
+      level: item.level,
+      school: item.school,
+      program: item.program,
+      years: item.years,
+      address: item.address || "",
+      description: item.description,
+      expandLabel: item.expandLabel || "",
+      expandItemsText: (item.expandItems ?? []).join("\n"),
+    });
+  };
+
+  const saveEducation = async () => {
+    if (!educationForm.level.trim() || !educationForm.school.trim() || !educationForm.program.trim() || !educationForm.years.trim()) {
+      toast.error("Level, school, program and years are required");
+      return;
+    }
+    setSavingEducation(true);
+    try {
+      const editing = editingEducationId;
+      const payload = {
+        level: educationForm.level,
+        school: educationForm.school,
+        program: educationForm.program,
+        years: educationForm.years,
+        address: educationForm.address,
+        description: educationForm.description,
+        expandLabel: educationForm.expandLabel,
+        expandItems: educationForm.expandItemsText.split("\n").map((item) => item.trim()).filter(Boolean),
+        sortOrder: editing
+          ? education.find((item) => item.id === editing)?.sortOrder ?? 0
+          : education.length,
+      };
+      const res = await fetch(editing ? `/api/education/${editing}` : "/api/education", {
+        method: editing ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const saved = await res.json().catch(() => null);
+      if (!res.ok || !saved?.id) {
+        toast.error(saved?.error || "Failed to save education");
+        return;
+      }
+      setEducation((prev) =>
+        (editing
+          ? prev.map((item) => (item.id === saved.id ? saved : item))
+          : [saved, ...prev.filter((item) => item.id !== saved.id)]
+        ).sort((a, b) => a.sortOrder - b.sortOrder)
+      );
+      resetEducationForm();
+      toast.success(editing ? "Academic journey updated!" : "Academic journey entry added!");
+      if (editing) setOpen(false);
+      router.refresh();
+    } catch {
+      toast.error("Failed to save education");
+    } finally {
+      setSavingEducation(false);
+    }
+  };
+
+  const deleteEducation = async (id: string) => {
+    const res = await fetch(`/api/education/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      toast.error("Failed to delete education");
+      return;
+    }
+    setEducation((prev) => prev.filter((item) => item.id !== id));
+    if (editingEducationId === id) resetEducationForm();
+    toast.success("Education deleted!");
+    router.refresh();
+  };
+
   return (
     <>
       <div>
@@ -477,6 +588,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                   <TabsTrigger value="image" className="shrink-0">Image</TabsTrigger>
                   <TabsTrigger value="stack" className="shrink-0">Tech stack</TabsTrigger>
                   <TabsTrigger value="projects" className="shrink-0">Projects</TabsTrigger>
+                  <TabsTrigger value="education" className="shrink-0">Academic journey</TabsTrigger>
                   <TabsTrigger value="experience" className="shrink-0">Experience</TabsTrigger>
                 </TabsList>
               </div>
@@ -694,6 +806,121 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                         </button>
                         <button
                           onClick={() => deleteProject(p.id)}
+                          className="font-mono text-xs text-red-500 transition hover:text-red-400"
+                        >
+                          Delete
+                        </button>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </TabsContent>
+
+              {/* Academic Journey Tab */}
+              <TabsContent value="education" className="mt-4 flex min-w-0 flex-col gap-4">
+                <p className={labelClass}>{editingEducationId ? "Edit education" : "Add education"}</p>
+
+                <select
+                  className={field}
+                  aria-label="Education level"
+                  value={educationForm.level}
+                  onChange={(e) => setEducationForm((f) => ({ ...f, level: e.target.value }))}
+                >
+                  <option value="College">College</option>
+                  <option value="Senior High School">Senior High School</option>
+                  <option value="Junior High School">Junior High School</option>
+                  <option value="Elementary">Elementary</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input
+                  className={field}
+                  placeholder="School"
+                  aria-label="School"
+                  value={educationForm.school}
+                  onChange={(e) => setEducationForm((f) => ({ ...f, school: e.target.value }))}
+                />
+                <input
+                  className={field}
+                  placeholder="Program or course"
+                  aria-label="Program or course"
+                  value={educationForm.program}
+                  onChange={(e) => setEducationForm((f) => ({ ...f, program: e.target.value }))}
+                />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    className={field}
+                    placeholder="Years (e.g. 2022 — Present)"
+                    aria-label="Education years"
+                    value={educationForm.years}
+                    onChange={(e) => setEducationForm((f) => ({ ...f, years: e.target.value }))}
+                  />
+                  <input
+                    className={field}
+                    placeholder="Address"
+                    aria-label="School address"
+                    value={educationForm.address}
+                    onChange={(e) => setEducationForm((f) => ({ ...f, address: e.target.value }))}
+                  />
+                </div>
+                <textarea
+                  className={`${field} h-24 resize-none`}
+                  placeholder="Description"
+                  aria-label="Education description"
+                  value={educationForm.description}
+                  onChange={(e) => setEducationForm((f) => ({ ...f, description: e.target.value }))}
+                />
+                <input
+                  className={field}
+                  placeholder="Expandable section label (optional)"
+                  aria-label="Expandable section label"
+                  value={educationForm.expandLabel}
+                  onChange={(e) => setEducationForm((f) => ({ ...f, expandLabel: e.target.value }))}
+                />
+                <textarea
+                  className={`${field} h-24 resize-none`}
+                  placeholder="Expandable items (one per line)"
+                  aria-label="Expandable items"
+                  value={educationForm.expandItemsText}
+                  onChange={(e) => setEducationForm((f) => ({ ...f, expandItemsText: e.target.value }))}
+                />
+
+                <div className="flex gap-2">
+                  <Button onClick={saveEducation} disabled={savingEducation} className="flex-1">
+                    {savingEducation ? "Saving..." : editingEducationId ? "Save changes" : "Add education"}
+                  </Button>
+                  {editingEducationId && (
+                    <Button variant="outline" onClick={resetEducationForm}>
+                      Cancel
+                    </Button>
+                  )}
+                </div>
+
+                <hr />
+                <p className={labelClass}>Academic journey entries</p>
+                <div className="flex flex-col gap-2">
+                  {education.length === 0 && (
+                    <p className="text-sm text-muted-foreground">Nothing added yet.</p>
+                  )}
+                  {education.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`flex min-w-0 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm ${
+                        editingEducationId === item.id ? "border-cyan-500" : ""
+                      }`}
+                    >
+                      <span className="min-w-0 truncate">
+                        {item.school}
+                        <span className="ml-2 font-mono text-xs text-muted-foreground">{item.years}</span>
+                      </span>
+                      <span className="flex shrink-0 gap-3">
+                        <button
+                          onClick={() => startEditEducation(item)}
+                          className="font-mono text-xs text-cyan-600 transition hover:text-cyan-500 dark:text-cyan-400"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => deleteEducation(item.id)}
                           className="font-mono text-xs text-red-500 transition hover:text-red-400"
                         >
                           Delete

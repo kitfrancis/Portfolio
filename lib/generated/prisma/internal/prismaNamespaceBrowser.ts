@@ -60,6 +60,7 @@ export const ModelName = {
   backendStack: 'backendStack',
   Bio: 'Bio',
   Experience: 'Experience',
+  Education: 'Education',
   PageView: 'PageView',
   VisitorDay: 'VisitorDay'
 } as const
@@ -199,6 +200,25 @@ export const ExperienceScalarFieldEnum = {
 } as const
 
 export type ExperienceScalarFieldEnum = (typeof ExperienceScalarFieldEnum)[keyof typeof ExperienceScalarFieldEnum]
+
+
+export const EducationScalarFieldEnum = {
+  id: 'id',
+  level: 'level',
+  levelClass: 'levelClass',
+  school: 'school',
+  program: 'program',
+  years: 'years',
+  address: 'address',
+  description: 'description',
+  expandLabel: 'expandLabel',
+  expandItems: 'expandItems',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EducationScalarFieldEnum = (typeof EducationScalarFieldEnum)[keyof typeof EducationScalarFieldEnum]
 
 
 export const PageViewScalarFieldEnum = {

@@ -63,6 +63,11 @@ export type Bio = Prisma.BioModel
  */
 export type Experience = Prisma.ExperienceModel
 /**
+ * Model Education
+ * 
+ */
+export type Education = Prisma.EducationModel
+/**
  * Model PageView
  * 
  */

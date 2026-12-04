@@ -57,6 +57,24 @@ export default function RootLayout({
           <div>{children}</div>
           <Toaster />
           <ViewTracker />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: "Kit Francis Besa",
+                url: "https://www.kitfrancisbesa.me",
+                jobTitle: "Software Engineer",
+                alumniOf: { "@type": "CollegeOrUniversity", name: "University of Antique" },
+                sameAs: [
+                  "https://facebook.com/kitbesa",
+                  "https://github.com/kitfrancis",
+                  "https://www.instagram.com/kititeee/",
+                ],
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
         </ThemeProviderWrapper>
       </body>
     </html>
