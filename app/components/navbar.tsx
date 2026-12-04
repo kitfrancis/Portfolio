@@ -9,6 +9,7 @@ import VisitorCount from "./VisitorCount";
 const links = [
   { name: "About me", href: "/" },
   { name: "Projects", href: "/projects" },
+  { name: "Certificates", href: "/certificates" },
   { name: "Contact", href: "/contact" },
 ];
 
