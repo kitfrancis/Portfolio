@@ -10,7 +10,7 @@ const SOCIALS = [
   { label: "GitHub", handle: "@kitfrancis", href: "https://github.com/kitfrancis" },
   { label: "LinkedIn", handle: "kitfrancis-besa", href: "https://www.linkedin.com/in/kitfrancis-besa-263a963b8" },
   { label: "Facebook", handle: "Kit Francis Sabrine Besa", href: "https://www.facebook.com/kitbesa" },
-  { label: "Instagram", handle: "Kit Besa", href: "https:/instagram.com/kititeee" },
+  { label: "Instagram", handle: "Kit Besa", href: "https://instagram.com/kititeee" },
   
 ];
 

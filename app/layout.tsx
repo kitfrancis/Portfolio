@@ -8,6 +8,9 @@ import { Toaster } from "@/components/ui/sonner";
 import ViewTracker from "./components/ViewTracker";
 import prisma from "@/lib/db";
 
+// Re-fetch the bio metadata at most once an hour so SEO edits go live without a redeploy.
+export const revalidate = 3600;
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -46,6 +49,12 @@ export async function generateMetadata(): Promise<Metadata> {
       description: ogDescription,
       siteName: "Kit Francis Besa",
       type: "profile",
+      locale: "en_PH",
+    },
+    twitter: {
+      card: "summary",
+      title: ogTitle,
+      description: ogDescription,
     },
   };
 }
@@ -79,7 +88,7 @@ export default function RootLayout({
                 "@type": "Person",
                 name: "Kit Francis Besa",
                 url: "https://www.kitfrancisbesa.me",
-                jobTitle: "Software Engineer",
+                jobTitle: "Full-Stack Developer",
                 alumniOf: { "@type": "CollegeOrUniversity", name: "University of Antique" },
                 sameAs: [
                   "https://facebook.com/kitbesa",
