@@ -168,8 +168,8 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile top bar */}
-      <nav aria-label="Main mobile" className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur lg:hidden">
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
+      <nav aria-label="Main mobile" className="sticky top-0 z-50 border-b lg:hidden">
+        <div className="flex items-center justify-between gap-3 bg-background/90 px-4 py-3 backdrop-blur-xl">
           <div className="flex min-w-0 items-center gap-3">
             <img src={imageUrl} alt="" className="h-9 w-9 shrink-0 rounded-full border object-cover" />
             <Link href="/" className="truncate text-sm font-bold" aria-label="Go to home page">
@@ -201,16 +201,16 @@ export default function Navbar() {
           id="mobile-menu"
           aria-hidden={!isMenuOpen}
           inert={!isMenuOpen}
-          className={`grid transition-all duration-300 ease-in-out ${
-            isMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          className={`absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b bg-background/90 shadow-lg backdrop-blur-xl transition-[opacity,transform,visibility] duration-200 ease-out ${
+            isMenuOpen
+              ? "visible translate-y-0 opacity-100"
+              : "invisible pointer-events-none -translate-y-2 opacity-0"
           }`}
         >
-          <div className="overflow-hidden">
-  <div className="flex flex-col gap-1 px-4 pb-4 pt-1">{navLinks}</div>
-  <div className="border-t px-4 py-3">
-    <VisitorCount />
-  </div>
-</div>
+          <div className="flex flex-col gap-1 px-4 pb-4 pt-2">{navLinks}</div>
+          <div className="border-t px-4 py-3">
+            <VisitorCount />
+          </div>
         </div>
       </nav>
 
