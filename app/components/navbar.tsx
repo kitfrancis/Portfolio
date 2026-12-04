@@ -172,7 +172,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
             <img src={imageUrl} alt="" className="h-9 w-9 shrink-0 rounded-full border object-cover" />
-            <span className="truncate text-sm font-bold">{name}</span>
+            <Link href="/" className="truncate text-sm font-bold" aria-label="Go to home page">
+              {name}
+            </Link>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
