@@ -86,14 +86,19 @@ export default function RootLayout({
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "Person",
+                "@id": "https://www.kitfrancisbesa.me/#person",
                 name: "Kit Francis Besa",
+                alternateName: ["stoick"],
                 url: "https://www.kitfrancisbesa.me",
+                description:
+                  "Kit Francis Besa is a full-stack developer and student at the University of Antique in Sibalom, Antique, Philippines.",
                 jobTitle: "Full-Stack Developer",
                 alumniOf: { "@type": "CollegeOrUniversity", name: "University of Antique" },
                 sameAs: [
                   "https://facebook.com/kitbesa",
                   "https://github.com/kitfrancis",
                   "https://www.instagram.com/kititeee/",
+                  "https://www.linkedin.com/in/kitfrancis-besa-263a963b8/", 
                 ],
               }).replace(/</g, "\\u003c"),
             }}
