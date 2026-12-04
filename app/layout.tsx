@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://www.kitfrancisbesa.me"),
     title: { default: title, template: "%s" },
     description,
-    alternates: { canonical: "https://www.kitfrancisbesa.me" },
+    alternates: { canonical: "./" },
     openGraph: {
       title: ogTitle,
       description: ogDescription,
