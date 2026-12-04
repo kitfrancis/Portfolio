@@ -1,81 +1,13 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import prisma from "@/lib/db";
+import { sortExperience } from "@/lib/SortExperience";
 
 export const metadata = {
   title: "Experience | Kit Francis Besa",
-  description: "Hands-on experience building web apps, from thesis systems to campus portals.",
+  description: "Selected projects and experience by Kit Francis Besa.",
   alternates: { canonical: "/experience" },
 };
-
-type Experience = {
-  type: string;
-  typeClass: string;
-  title: string;
-  org: string;
-  years: string;
-  current?: boolean;
-  summary: string;
-  highlights: string[];
-  stack: string[];
-};
-
-// NOTE: These entries are starter content based on your portfolio.
-// Edit titles, dates, highlights and stack to match your real experience.
-const EXPERIENCE: Experience[] = [
-  {
-    type: "Project",
-    typeClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    title: "Thesis Management System",
-    org: "University of Antique",
-    years: "2024 — Present",
-    current: true,
-    summary:
-      "Lead developer of a web platform that helps students and advisers submit, review, and track thesis progress.",
-    highlights: [
-      "Designed the database schema and role-based access for students, advisers, and admins.",
-      "Built responsive dashboards and submission flows with a focus on clarity and speed.",
-      "Handled deployment, testing, and iteration based on faculty feedback.",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma"],
-  },
-  {
-    type: "Project",
-    typeClass: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    title: "Campus Event Portal",
-    org: "University of Antique",
-    years: "2023 — 2024",
-    summary:
-      "A portal for announcing, registering, and managing campus events in one place.",
-    highlights: [
-      "Created event listing, detail, and registration pages with mobile-first layouts.",
-      "Implemented an admin area for creating and editing events.",
-      "Improved accessibility with semantic markup, focus states, and reduced-motion support.",
-    ],
-    stack: ["React", "Next.js", "PostgreSQL", "shadcn/ui"],
-  },
-  {
-    type: "Personal",
-    typeClass: "border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400",
-    title: "Personal Portfolio",
-    org: "kitfrancisbesa.me",
-    years: "2023 — Present",
-    current: true,
-    summary:
-      "A fully editable portfolio where bio, tech stacks, and projects are managed from a login-protected dashboard.",
-    highlights: [
-      "Server-rendered pages with structured data (JSON-LD) for better SEO.",
-      "Light and dark themes, scroll effects, and an accessible component system.",
-      "Database-driven content so updates never require a redeploy.",
-    ],
-    stack: ["Next.js", "Prisma", "Tailwind CSS", "Vercel"],
-  },
-];
-
-const STATS = [
-  { value: "3+", label: "Projects shipped" },
-  { value: "4", label: "Core technologies" },
-  { value: "2022", label: "Started building" },
-];
 
 const PRINCIPLES = [
   { title: "Clarity first", text: "Interfaces should explain themselves. Clear hierarchy beats decoration." },
@@ -88,7 +20,31 @@ const sectionLabel =
   "mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground";
 const rule = "h-px flex-1 bg-border";
 
-export default function ExperiencePage() {
+const TYPE_CLASSES: Record<string, string> = {
+  project: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  work: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  internship: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  freelance: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+  personal: "border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400",
+};
+
+function getTypeClass(type: string) {
+  return TYPE_CLASSES[type.trim().toLowerCase()] ?? TYPE_CLASSES.project;
+}
+
+export default async function ExperiencePage() {
+  const experience = sortExperience(
+    await prisma.experience.findMany({ orderBy: { createdAt: "desc" } })
+  );
+  const technologies = new Set(
+    experience.flatMap((item) => item.stack.map((technology) => technology.trim().toLowerCase()))
+  );
+  const stats = [
+    { value: String(experience.length), label: "Experience entries" },
+    { value: String(experience.filter((item) => item.current).length), label: "Ongoing" },
+    { value: String(technologies.size), label: "Technologies" },
+  ];
+
   return (
     <main className="min-h-screen scroll-smooth">
       <style>{`
@@ -111,12 +67,11 @@ export default function ExperiencePage() {
               <span className="text-muted-foreground">Building interfaces that work.</span>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              A look at the products I&apos;ve designed and developed, and the way I think about
-              creating clear, accessible, and fast user experiences.
+              A look at the projects and experience I&apos;ve added to my portfolio.
             </p>
 
             <dl className="mt-8 grid grid-cols-3 gap-3">
-              {STATS.map((s) => (
+              {stats.map((s) => (
                 <div key={s.label} className="rounded-2xl border bg-card p-4 text-center sm:p-5">
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="text-2xl font-extrabold tracking-tight sm:text-3xl">{s.value}</dd>
@@ -134,8 +89,19 @@ export default function ExperiencePage() {
 
             <ol className="relative space-y-6">
               <span aria-hidden className="absolute bottom-0 left-[13px] top-2 w-px bg-border" />
-              {EXPERIENCE.map((e) => (
-                <li key={e.title} className="relative pl-11">
+              {experience.length === 0 ? (
+                <li className="relative pl-11">
+                  <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+                    No experience entries yet. Sign in and add them from the Experience tab in the portfolio editor.
+                    {" "}
+                    <Link href="/" className="text-cyan-600 underline dark:text-cyan-400">
+                      Go to portfolio
+                    </Link>
+                    .
+                  </p>
+                </li>
+              ) : experience.map((e) => (
+                <li key={e.id} className="relative pl-11">
                   <span
                     aria-hidden
                     className={`absolute left-[7px] top-6 h-3.5 w-3.5 rounded-full border-2 bg-background ${
@@ -145,7 +111,9 @@ export default function ExperiencePage() {
 
                   <article className="group py-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`inline-block rounded border px-2 py-0.5 font-mono text-[11px] ${e.typeClass}`}>
+                      <span
+                        className={`inline-block rounded border px-2 py-0.5 font-mono text-[11px] ${getTypeClass(e.type)}`}
+                      >
                         {e.type}
                       </span>
                       {e.current && (
