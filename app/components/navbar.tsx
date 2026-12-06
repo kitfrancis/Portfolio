@@ -156,14 +156,14 @@ export default function Navbar() {
           <div className="mt-6">{paletteButton}</div>
 
           <div className="mt-auto pt-8 font-mono text-xs leading-relaxed text-muted-foreground">
-  <div className="mb-3">
-    <VisitorCount />
-  </div>
-  <div>
-    <span className="text-foreground">{time || "--:--"}</span> PHT
-  </div>
-  <div>University of Antique</div>
-</div>
+            <div className="mb-3">
+              <VisitorCount />
+            </div>
+            <div>
+              <span className="text-foreground">{time || "--:--"}</span> PHT
+            </div>
+            <div>University of Antique</div>
+          </div>
         </div>
       </nav>
 

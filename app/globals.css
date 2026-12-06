@@ -157,6 +157,10 @@
 }
 
 html[data-portfolio-style="retro-mono"] body {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+html[data-portfolio-style="retro-mono"] :is(h1, h2, h3, button, a) {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
