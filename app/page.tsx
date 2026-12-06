@@ -300,7 +300,12 @@ export default async function Home() {
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {groups.map((g) => (
-                <div key={g.title} className="rounded-2xl border bg-card p-5">
+                <div
+                  key={g.title}
+                  className={`rounded-2xl border bg-card p-5 ${
+                    g.title === "Tools" ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : ""
+                  }`}
+                >
                   <h3 className="flex items-center justify-between text-sm font-bold">
                     {g.title}
                     <span className="font-mono text-xs font-normal text-muted-foreground">{g.items.length}</span>
