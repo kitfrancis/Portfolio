@@ -105,6 +105,7 @@ model Bio {
   id             String   @id @default(uuid())
   name           String
   bio            String
+  availability   String   @default("Available for internships & collabs • Antique, PH")
   imageUrl       String?
   seoTitle       String   @default("")
   seoDescription String   @default("")

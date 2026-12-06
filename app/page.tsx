@@ -120,6 +120,7 @@ export default async function Home() {
   ]);
 
   const profilepic = bio[0];
+  const availability = bio[0]?.availability ?? "Available for internships & collabs • Antique, PH";
   const sortedExperience = sortExperience(experience);
   if (education.length === 0) {
     try {
@@ -168,9 +169,13 @@ export default async function Home() {
             <div className="order-2 flex flex-col gap-2 md:order-1">
               <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border bg-card px-3 py-1 font-mono text-xs">
                 <span className="status-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Available for internships & collabs • Antique, PH
+                {availability}
               </span>
-              <EditableHero name={bio[0]?.name ?? ""} bio={bio[0]?.bio ?? ""} />
+              <EditableHero
+                name={bio[0]?.name ?? ""}
+                bio={bio[0]?.bio ?? ""}
+                availability={availability}
+              />
               <div className="mt-2 flex flex-wrap gap-3">
                 <Button asChild className="rounded-lg px-5">
                   <Link href="/contact">Contact me</Link>

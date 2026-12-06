@@ -22,6 +22,10 @@ export async function POST(req: Request) {
     const data = {
       name: body.name,
       bio: body.bio,
+      availability:
+        typeof body.availability === "string"
+          ? body.availability.trim()
+          : "Available for internships & collabs • Antique, PH",
       imageUrl: body.imageUrl,
       seoTitle: typeof body.seoTitle === "string" ? body.seoTitle : "",
       seoDescription: typeof body.seoDescription === "string" ? body.seoDescription : "",

@@ -158,7 +158,15 @@ function compressImage(file: File, maxWidth = 1200, quality = 0.8): Promise<stri
   });
 }
 
-export default function EditableHero({ bio, name: initialName }: { bio: string; name: string }) {
+export default function EditableHero({
+  bio,
+  name: initialName,
+  availability: initialAvailability,
+}: {
+  bio: string;
+  name: string;
+  availability: string;
+}) {
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -169,6 +177,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
 
   const [bioText, setBioText] = useState(bio);
   const [name, setName] = useState(initialName);
+  const [availability, setAvailability] = useState(initialAvailability);
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
   const [ogTitle, setOgTitle] = useState("");
@@ -213,7 +222,8 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   useEffect(() => {
     setBioText(bio);
     setName(initialName);
-  }, [bio, initialName]);
+    setAvailability(initialAvailability);
+  }, [bio, initialName, initialAvailability]);
 
   useEffect(() => {
     if (!open || !session) return;
@@ -241,6 +251,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
     if (bioData && !bioData.error) {
       setBioText(bioData.bio || "");
       setName(bioData.name || "");
+      setAvailability(bioData.availability || "");
       setSeoTitle(bioData.seoTitle || "");
       setSeoDescription(bioData.seoDescription || "");
       setOgTitle(bioData.ogTitle || "");
@@ -296,6 +307,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
         body: JSON.stringify({
           name,
           bio: bioText,
+          availability,
           imageUrl,
           seoTitle,
           seoDescription,
@@ -328,6 +340,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
         body: JSON.stringify({
           name,
           bio: bioText,
+          availability,
           imageUrl,
           seoTitle,
           seoDescription,
@@ -818,6 +831,14 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
 
               {/* Bio Tab */}
               <TabsContent value="bio" className="mt-4 flex min-w-0 flex-col gap-3">
+                <label htmlFor="e-availability" className={labelClass}>Availability line</label>
+                <input
+                  id="e-availability"
+                  className={field}
+                  value={availability}
+                  onChange={(e) => setAvailability(e.target.value)}
+                  placeholder="Available for internships & collabs • Antique, PH"
+                />
                 <label htmlFor="e-name" className={labelClass}>Name</label>
                 <input id="e-name" className={field} value={name} onChange={(e) => setName(e.target.value)} />
                 <label htmlFor="e-bio" className={labelClass}>Bio</label>
