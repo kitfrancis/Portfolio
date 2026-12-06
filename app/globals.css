@@ -174,6 +174,16 @@ html[data-portfolio-style="retro-mono"] h3 {
   font-family: Georgia, "Times New Roman", serif;
 }
 
+html[data-portfolio-style="retro-mono"] :is(
+  strong,
+  b,
+  [class~="font-semibold"],
+  [class~="font-bold"],
+  [class~="font-extrabold"]
+) {
+  font-family: var(--font-pixelify), sans-serif !important;
+}
+
 html[data-portfolio-style="retro-mono"] [class*="text-cyan-"],
 html[data-portfolio-style="retro-mono"] [class*="text-emerald-"],
 html[data-portfolio-style="retro-mono"] [class*="text-blue-"],
