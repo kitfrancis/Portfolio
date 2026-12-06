@@ -118,8 +118,19 @@ export default function Navbar() {
   const navLinks = links.map((l) => {
     const active = isActive(l.href);
     return (
-      <Link key={l.name} href={l.href} aria-current={active ? "page" : undefined} className={linkClass(active)}>
-        <span className={`h-1.5 w-1.5 rounded-full transition ${active ? "bg-cyan-500" : "bg-border group-hover:bg-cyan-500"}`} />
+      <Link
+        key={l.name}
+        href={l.href}
+        aria-current={active ? "page" : undefined}
+        className={linkClass(active)}
+        onPointerEnter={() => router.prefetch(l.href)}
+        onFocus={() => router.prefetch(l.href)}
+      >
+        <span
+          className={`navbar-link-indicator h-1.5 w-1.5 rounded-full transition ${
+            active ? "navbar-link-indicator-active bg-cyan-500" : "bg-border group-hover:bg-cyan-500"
+          }`}
+        />
         {l.name}
       </Link>
     );
