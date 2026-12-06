@@ -70,12 +70,25 @@ export function ThemeProvider({ children }: React.PropsWithChildren) {
   }, [theme, updateTheme])
 
   React.useEffect(() => {
-    try {
-      if (localStorage.getItem("portfolio-style") === "retro-mono") {
-        setPortfolioStyleState("retro-mono")
+    let active = true
+    const syncPortfolioStyle = async () => {
+      try {
+        const response = await fetch("/api/portfolio-style", { cache: "no-store" })
+        if (!response.ok) throw new Error(`Failed to load portfolio style (${response.status})`)
+        const data = await response.json()
+        if (!active || (data.style !== "bryl-minimal" && data.style !== "retro-mono")) return
+        setPortfolioStyleState(data.style)
+        document.documentElement.dataset.portfolioStyle = data.style
+      } catch (error) {
+        console.error("Failed to sync portfolio style:", error)
       }
-    } catch {
-      setPortfolioStyleState("bryl-minimal")
+    }
+
+    void syncPortfolioStyle()
+    const intervalId = window.setInterval(() => void syncPortfolioStyle(), 15000)
+    return () => {
+      active = false
+      window.clearInterval(intervalId)
     }
   }, [])
 
@@ -91,11 +104,6 @@ export function ThemeProvider({ children }: React.PropsWithChildren) {
   const setPortfolioStyle = React.useCallback((nextStyle: PortfolioStyle) => {
     setPortfolioStyleState(nextStyle)
     document.documentElement.dataset.portfolioStyle = nextStyle
-    try {
-      localStorage.setItem("portfolio-style", nextStyle)
-    } catch {
-      // The selected style still applies when storage is unavailable.
-    }
   }, [])
 
   return (
@@ -123,37 +131,67 @@ export function ThemeToggle() {
 
 export function PortfolioStyleToggle() {
   const { portfolioStyle, setPortfolioStyle } = useTheme()
+  const [saving, setSaving] = React.useState(false)
+  const [error, setError] = React.useState("")
+
+  const chooseStyle = async (style: PortfolioStyle) => {
+    if (saving || style === portfolioStyle) return
+    setSaving(true)
+    setError("")
+    try {
+      const response = await fetch("/api/portfolio-style", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ style }),
+      })
+      if (!response.ok) {
+        const data = await response.json().catch(() => null)
+        throw new Error(data?.error || `Failed to save portfolio style (${response.status})`)
+      }
+      setPortfolioStyle(style)
+    } catch (cause) {
+      console.error("Failed to save portfolio style:", cause)
+      setError(cause instanceof Error ? cause.message : "Failed to save portfolio style")
+    } finally {
+      setSaving(false)
+    }
+  }
 
   return (
-    <div
-      role="group"
-      aria-label="Portfolio design"
-      className="flex items-center rounded-lg border bg-background p-1 font-mono text-[10px]"
-    >
-      <button
-        type="button"
-        aria-pressed={portfolioStyle === "bryl-minimal"}
-        onClick={() => setPortfolioStyle("bryl-minimal")}
-        className={`rounded-md px-2 py-1.5 transition ${
-          portfolioStyle === "bryl-minimal"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground"
-        }`}
+    <>
+      <div
+        role="group"
+        aria-label="Portfolio design"
+        className="flex items-center rounded-lg border bg-background p-1 font-mono text-[10px]"
       >
-        Classic
-      </button>
-      <button
-        type="button"
-        aria-pressed={portfolioStyle === "retro-mono"}
-        onClick={() => setPortfolioStyle("retro-mono")}
-        className={`rounded-md px-2 py-1.5 transition ${
-          portfolioStyle === "retro-mono"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground"
-        }`}
-      >
-        Classic 1.5
-      </button>
-    </div>
+        <button
+          type="button"
+          disabled={saving}
+          aria-pressed={portfolioStyle === "bryl-minimal"}
+          onClick={() => void chooseStyle("bryl-minimal")}
+          className={`rounded-md px-2 py-1.5 transition disabled:opacity-60 ${
+            portfolioStyle === "bryl-minimal"
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          Classic
+        </button>
+        <button
+          type="button"
+          disabled={saving}
+          aria-pressed={portfolioStyle === "retro-mono"}
+          onClick={() => void chooseStyle("retro-mono")}
+          className={`rounded-md px-2 py-1.5 transition disabled:opacity-60 ${
+            portfolioStyle === "retro-mono"
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          Classic 1.5
+        </button>
+      </div>
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+    </>
   )
 }

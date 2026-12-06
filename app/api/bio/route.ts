@@ -31,7 +31,9 @@ export async function POST(req: Request) {
       seoDescription: typeof body.seoDescription === "string" ? body.seoDescription : "",
       ogTitle: typeof body.ogTitle === "string" ? body.ogTitle : "",
       ogDescription: typeof body.ogDescription === "string" ? body.ogDescription : "",
-      portfolioStyle: body.portfolioStyle === "mono" ? "mono" : "classic",
+      ...(body.portfolioStyle === "mono" || body.portfolioStyle === "classic"
+        ? { portfolioStyle: body.portfolioStyle }
+        : {}),
     };
     const existing = await prisma.bio.findFirst();
 

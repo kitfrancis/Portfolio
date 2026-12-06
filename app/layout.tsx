@@ -81,7 +81,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";document.documentElement.dataset.portfolioStyle=localStorage.getItem("portfolio-style")==="retro-mono"?"retro-mono":"bryl-minimal"}catch{}`,
+            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light"}catch{}`,
           }}
         />
         <ThemeProviderWrapper>
