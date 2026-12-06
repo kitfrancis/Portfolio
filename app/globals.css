@@ -160,8 +160,18 @@ html[data-portfolio-style="retro-mono"] body {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-html[data-portfolio-style="retro-mono"] :is(h1, h2, h3, button, a) {
+html[data-portfolio-style="retro-mono"] main h1 {
+  font-family: var(--font-pixelify), sans-serif !important;
+  font-weight: 700;
+}
+
+html[data-portfolio-style="retro-mono"] nav h1,
+html[data-portfolio-style="retro-mono"] :is(h2, button, a) {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html[data-portfolio-style="retro-mono"] h3 {
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 html[data-portfolio-style="retro-mono"] [class*="text-cyan-"],
