@@ -85,7 +85,7 @@ export function ThemeProvider({ children }: React.PropsWithChildren) {
     }
 
     void syncPortfolioStyle()
-    const intervalId = window.setInterval(() => void syncPortfolioStyle(), 15000)
+    const intervalId = window.setInterval(() => void syncPortfolioStyle(), 3000)
     return () => {
       active = false
       window.clearInterval(intervalId)
