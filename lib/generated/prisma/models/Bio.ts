@@ -33,6 +33,7 @@ export type BioMinAggregateOutputType = {
   seoDescription: string | null
   ogTitle: string | null
   ogDescription: string | null
+  portfolioStyle: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type BioMaxAggregateOutputType = {
   seoDescription: string | null
   ogTitle: string | null
   ogDescription: string | null
+  portfolioStyle: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +61,7 @@ export type BioCountAggregateOutputType = {
   seoDescription: number
   ogTitle: number
   ogDescription: number
+  portfolioStyle: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +77,7 @@ export type BioMinAggregateInputType = {
   seoDescription?: true
   ogTitle?: true
   ogDescription?: true
+  portfolioStyle?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +91,7 @@ export type BioMaxAggregateInputType = {
   seoDescription?: true
   ogTitle?: true
   ogDescription?: true
+  portfolioStyle?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type BioCountAggregateInputType = {
   seoDescription?: true
   ogTitle?: true
   ogDescription?: true
+  portfolioStyle?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +192,7 @@ export type BioGroupByOutputType = {
   seoDescription: string
   ogTitle: string
   ogDescription: string
+  portfolioStyle: string
   createdAt: Date
   updatedAt: Date
   _count: BioCountAggregateOutputType | null
@@ -220,6 +227,7 @@ export type BioWhereInput = {
   seoDescription?: Prisma.StringFilter<"Bio"> | string
   ogTitle?: Prisma.StringFilter<"Bio"> | string
   ogDescription?: Prisma.StringFilter<"Bio"> | string
+  portfolioStyle?: Prisma.StringFilter<"Bio"> | string
   createdAt?: Prisma.DateTimeFilter<"Bio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bio"> | Date | string
 }
@@ -233,6 +241,7 @@ export type BioOrderByWithRelationInput = {
   seoDescription?: Prisma.SortOrder
   ogTitle?: Prisma.SortOrder
   ogDescription?: Prisma.SortOrder
+  portfolioStyle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -249,6 +258,7 @@ export type BioWhereUniqueInput = Prisma.AtLeast<{
   seoDescription?: Prisma.StringFilter<"Bio"> | string
   ogTitle?: Prisma.StringFilter<"Bio"> | string
   ogDescription?: Prisma.StringFilter<"Bio"> | string
+  portfolioStyle?: Prisma.StringFilter<"Bio"> | string
   createdAt?: Prisma.DateTimeFilter<"Bio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bio"> | Date | string
 }, "id">
@@ -262,6 +272,7 @@ export type BioOrderByWithAggregationInput = {
   seoDescription?: Prisma.SortOrder
   ogTitle?: Prisma.SortOrder
   ogDescription?: Prisma.SortOrder
+  portfolioStyle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BioCountOrderByAggregateInput
@@ -281,6 +292,7 @@ export type BioScalarWhereWithAggregatesInput = {
   seoDescription?: Prisma.StringWithAggregatesFilter<"Bio"> | string
   ogTitle?: Prisma.StringWithAggregatesFilter<"Bio"> | string
   ogDescription?: Prisma.StringWithAggregatesFilter<"Bio"> | string
+  portfolioStyle?: Prisma.StringWithAggregatesFilter<"Bio"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bio"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Bio"> | Date | string
 }
@@ -294,6 +306,7 @@ export type BioCreateInput = {
   seoDescription?: string
   ogTitle?: string
   ogDescription?: string
+  portfolioStyle?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -307,6 +320,7 @@ export type BioUncheckedCreateInput = {
   seoDescription?: string
   ogTitle?: string
   ogDescription?: string
+  portfolioStyle?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -320,6 +334,7 @@ export type BioUpdateInput = {
   seoDescription?: Prisma.StringFieldUpdateOperationsInput | string
   ogTitle?: Prisma.StringFieldUpdateOperationsInput | string
   ogDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  portfolioStyle?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -333,6 +348,7 @@ export type BioUncheckedUpdateInput = {
   seoDescription?: Prisma.StringFieldUpdateOperationsInput | string
   ogTitle?: Prisma.StringFieldUpdateOperationsInput | string
   ogDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  portfolioStyle?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -346,6 +362,7 @@ export type BioCreateManyInput = {
   seoDescription?: string
   ogTitle?: string
   ogDescription?: string
+  portfolioStyle?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -359,6 +376,7 @@ export type BioUpdateManyMutationInput = {
   seoDescription?: Prisma.StringFieldUpdateOperationsInput | string
   ogTitle?: Prisma.StringFieldUpdateOperationsInput | string
   ogDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  portfolioStyle?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -372,6 +390,7 @@ export type BioUncheckedUpdateManyInput = {
   seoDescription?: Prisma.StringFieldUpdateOperationsInput | string
   ogTitle?: Prisma.StringFieldUpdateOperationsInput | string
   ogDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  portfolioStyle?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -385,6 +404,7 @@ export type BioCountOrderByAggregateInput = {
   seoDescription?: Prisma.SortOrder
   ogTitle?: Prisma.SortOrder
   ogDescription?: Prisma.SortOrder
+  portfolioStyle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -398,6 +418,7 @@ export type BioMaxOrderByAggregateInput = {
   seoDescription?: Prisma.SortOrder
   ogTitle?: Prisma.SortOrder
   ogDescription?: Prisma.SortOrder
+  portfolioStyle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -411,6 +432,7 @@ export type BioMinOrderByAggregateInput = {
   seoDescription?: Prisma.SortOrder
   ogTitle?: Prisma.SortOrder
   ogDescription?: Prisma.SortOrder
+  portfolioStyle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -426,6 +448,7 @@ export type BioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   seoDescription?: boolean
   ogTitle?: boolean
   ogDescription?: boolean
+  portfolioStyle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["bio"]>
@@ -439,6 +462,7 @@ export type BioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   seoDescription?: boolean
   ogTitle?: boolean
   ogDescription?: boolean
+  portfolioStyle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["bio"]>
@@ -452,6 +476,7 @@ export type BioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   seoDescription?: boolean
   ogTitle?: boolean
   ogDescription?: boolean
+  portfolioStyle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["bio"]>
@@ -465,11 +490,12 @@ export type BioSelectScalar = {
   seoDescription?: boolean
   ogTitle?: boolean
   ogDescription?: boolean
+  portfolioStyle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "bio" | "imageUrl" | "seoTitle" | "seoDescription" | "ogTitle" | "ogDescription" | "createdAt" | "updatedAt", ExtArgs["result"]["bio"]>
+export type BioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "bio" | "imageUrl" | "seoTitle" | "seoDescription" | "ogTitle" | "ogDescription" | "portfolioStyle" | "createdAt" | "updatedAt", ExtArgs["result"]["bio"]>
 
 export type $BioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Bio"
@@ -483,6 +509,7 @@ export type $BioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     seoDescription: string
     ogTitle: string
     ogDescription: string
+    portfolioStyle: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["bio"]>
@@ -916,6 +943,7 @@ export interface BioFieldRefs {
   readonly seoDescription: Prisma.FieldRef<"Bio", 'String'>
   readonly ogTitle: Prisma.FieldRef<"Bio", 'String'>
   readonly ogDescription: Prisma.FieldRef<"Bio", 'String'>
+  readonly portfolioStyle: Prisma.FieldRef<"Bio", 'String'>
   readonly createdAt: Prisma.FieldRef<"Bio", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Bio", 'DateTime'>
 }

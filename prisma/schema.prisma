@@ -110,6 +110,7 @@ model Bio {
   seoDescription String   @default("")
   ogTitle        String   @default("")
   ogDescription  String   @default("")
+  portfolioStyle String   @default("classic")
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 

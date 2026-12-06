@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Command } from "lucide-react";
-import { ThemeToggle } from "@/components/ui/theme-provider";
+import { PortfolioStyleToggle, ThemeToggle } from "@/components/ui/theme-provider";
 import VisitorCount from "./VisitorCount";
 const links = [
   { name: "About me", href: "/" },
@@ -208,6 +208,9 @@ export default function Navbar() {
           }`}
         >
           <div className="flex flex-col gap-1 px-4 pb-4 pt-2">{navLinks}</div>
+          <div className="border-t px-4 py-3">
+            <PortfolioStyleToggle />
+          </div>
           <div className="border-t px-4 py-3">
             <VisitorCount />
           </div>

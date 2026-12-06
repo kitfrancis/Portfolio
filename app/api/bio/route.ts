@@ -27,6 +27,7 @@ export async function POST(req: Request) {
       seoDescription: typeof body.seoDescription === "string" ? body.seoDescription : "",
       ogTitle: typeof body.ogTitle === "string" ? body.ogTitle : "",
       ogDescription: typeof body.ogDescription === "string" ? body.ogDescription : "",
+      portfolioStyle: body.portfolioStyle === "mono" ? "mono" : "classic",
     };
     const existing = await prisma.bio.findFirst();
 
@@ -46,7 +47,7 @@ export async function POST(req: Request) {
       error.code === "P2022"
     ) {
       return NextResponse.json(
-        { error: "The database is missing the metadata columns. Apply the latest Prisma migration and restart the app." },
+        { error: "The database is missing profile columns. Apply the latest Prisma migration and restart the app." },
         { status: 500 }
       );
     }

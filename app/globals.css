@@ -115,6 +115,75 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+:root[data-portfolio-style="retro-mono"] {
+  --radius: 0.2rem;
+  --background: oklch(0.965 0.018 84);
+  --foreground: oklch(0.23 0.025 72);
+  --card: oklch(0.985 0.012 84);
+  --card-foreground: oklch(0.23 0.025 72);
+  --popover: oklch(0.985 0.012 84);
+  --popover-foreground: oklch(0.23 0.025 72);
+  --primary: oklch(0.42 0.09 60);
+  --primary-foreground: oklch(0.98 0.01 84);
+  --secondary: oklch(0.92 0.025 82);
+  --secondary-foreground: oklch(0.25 0.03 72);
+  --muted: oklch(0.92 0.025 82);
+  --muted-foreground: oklch(0.48 0.035 72);
+  --accent: oklch(0.9 0.04 76);
+  --accent-foreground: oklch(0.25 0.03 72);
+  --border: oklch(0.8 0.035 76);
+  --input: oklch(0.8 0.035 76);
+  --ring: oklch(0.55 0.09 60);
+}
+
+.dark[data-portfolio-style="retro-mono"] {
+  --background: oklch(0.14 0.012 72);
+  --foreground: oklch(0.9 0.025 82);
+  --card: oklch(0.18 0.015 72);
+  --card-foreground: oklch(0.9 0.025 82);
+  --popover: oklch(0.18 0.015 72);
+  --popover-foreground: oklch(0.9 0.025 82);
+  --primary: oklch(0.78 0.11 78);
+  --primary-foreground: oklch(0.16 0.018 72);
+  --secondary: oklch(0.24 0.02 72);
+  --secondary-foreground: oklch(0.9 0.025 82);
+  --muted: oklch(0.24 0.02 72);
+  --muted-foreground: oklch(0.68 0.035 78);
+  --accent: oklch(0.27 0.035 72);
+  --accent-foreground: oklch(0.9 0.025 82);
+  --border: oklch(0.37 0.025 72);
+  --input: oklch(0.37 0.025 72);
+  --ring: oklch(0.68 0.09 78);
+}
+
+html[data-portfolio-style="retro-mono"] body {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html[data-portfolio-style="retro-mono"] [class*="text-cyan-"],
+html[data-portfolio-style="retro-mono"] [class*="text-emerald-"],
+html[data-portfolio-style="retro-mono"] [class*="text-blue-"],
+html[data-portfolio-style="retro-mono"] [class*="text-purple-"],
+html[data-portfolio-style="retro-mono"] [class*="text-amber-"] {
+  color: var(--primary) !important;
+}
+
+html[data-portfolio-style="retro-mono"] [class*="border-cyan-"],
+html[data-portfolio-style="retro-mono"] [class*="border-emerald-"],
+html[data-portfolio-style="retro-mono"] [class*="border-blue-"],
+html[data-portfolio-style="retro-mono"] [class*="border-purple-"],
+html[data-portfolio-style="retro-mono"] [class*="border-amber-"] {
+  border-color: var(--border) !important;
+}
+
+html[data-portfolio-style="retro-mono"] [class*="bg-cyan-"],
+html[data-portfolio-style="retro-mono"] [class*="bg-emerald-"],
+html[data-portfolio-style="retro-mono"] [class*="bg-blue-"],
+html[data-portfolio-style="retro-mono"] [class*="bg-purple-"],
+html[data-portfolio-style="retro-mono"] [class*="bg-amber-"] {
+  background-color: color-mix(in oklch, var(--primary) 12%, transparent) !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -194,6 +194,7 @@ export const BioScalarFieldEnum = {
   seoDescription: 'seoDescription',
   ogTitle: 'ogTitle',
   ogDescription: 'ogDescription',
+  portfolioStyle: 'portfolioStyle',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
