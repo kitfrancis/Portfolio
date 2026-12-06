@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/navbar";
-import { PortfolioStyleToggle, ThemeToggle } from "@/components/ui/theme-provider";
+import { ThemeToggle } from "@/components/ui/theme-provider";
 import ThemeProviderWrapper from "@/components/ui/ThemeProviderWrapper";
 import { Toaster } from "@/components/ui/sonner";
 import ViewTracker from "./components/ViewTracker";
@@ -87,7 +87,6 @@ export default function RootLayout({
         <ThemeProviderWrapper>
           {/* Desktop only. On mobile the toggle lives in the navbar's top bar. */}
           <div className="fixed top-4 right-4 z-50 hidden items-center gap-2 lg:flex">
-            <PortfolioStyleToggle />
             <ThemeToggle />
           </div>
           <Navbar />

@@ -5,6 +5,7 @@ import { useSession } from "@/lib/auth-client";
 import { sortExperience } from "@/lib/SortExperience";
 import NextImage from "next/image";
 import { Button } from "@/components/ui/button";
+import { PortfolioStyleToggle } from "@/components/ui/theme-provider";
 import {
   Dialog,
   DialogContent,
@@ -795,6 +796,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
               <div className="overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <TabsList className="inline-flex h-auto w-max min-w-full justify-start gap-1">
                   <TabsTrigger value="bio" className="shrink-0">Bio</TabsTrigger>
+                  <TabsTrigger value="appearance" className="shrink-0">Appearance</TabsTrigger>
                   <TabsTrigger value="image" className="shrink-0">Image</TabsTrigger>
                   <TabsTrigger value="stack" className="shrink-0">Tech stack</TabsTrigger>
                   <TabsTrigger value="projects" className="shrink-0">Projects</TabsTrigger>
@@ -803,6 +805,16 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                   <TabsTrigger value="certifications" className="shrink-0">Certificates</TabsTrigger>
                 </TabsList>
               </div>
+
+              <TabsContent value="appearance" className="mt-4 flex min-w-0 flex-col gap-3">
+                <div>
+                  <p className={labelClass}>Portfolio theme</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Choose the public design style for your portfolio.
+                  </p>
+                </div>
+                <PortfolioStyleToggle />
+              </TabsContent>
 
               {/* Bio Tab */}
               <TabsContent value="bio" className="mt-4 flex min-w-0 flex-col gap-3">
