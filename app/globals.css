@@ -182,6 +182,10 @@ html[data-portfolio-style="retro-mono"] :is(h2, button, a) {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+html[data-portfolio-style="retro-mono"] nav :is(h1, a) {
+  font-family: var(--font-pixelify), sans-serif !important;
+}
+
 html[data-portfolio-style="retro-mono"] h3 {
   font-family: Georgia, "Times New Roman", serif;
 }
