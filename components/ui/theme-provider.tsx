@@ -140,7 +140,7 @@ export function PortfolioStyleToggle() {
             : "text-muted-foreground hover:text-foreground"
         }`}
       >
-        Bryl Minimal
+        Classic
       </button>
       <button
         type="button"
@@ -152,7 +152,7 @@ export function PortfolioStyleToggle() {
             : "text-muted-foreground hover:text-foreground"
         }`}
       >
-        Retro Mono
+        Classic 1.5
       </button>
     </div>
   )
