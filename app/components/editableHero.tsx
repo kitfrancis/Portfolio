@@ -178,8 +178,10 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
 
   const [frontendStacks, setFrontendStacks] = useState<Stack[]>([]);
   const [backendStacks, setBackendStacks] = useState<Stack[]>([]);
+  const [tools, setTools] = useState<Stack[]>([]);
   const [newFrontend, setNewFrontend] = useState("");
   const [newBackend, setNewBackend] = useState("");
+  const [newTool, setNewTool] = useState("");
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [newProject, setNewProject] = useState({
@@ -218,9 +220,10 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   }, [open, session]);
 
   const fetchAll = async () => {
-    const [fe, be, proj, bioData, exp, edu, certs] = await Promise.all([
+    const [fe, be, toolItems, proj, bioData, exp, edu, certs] = await Promise.all([
       getJson("/api/frontend-stack"),
       getJson("/api/backend-stack"),
+      getJson("/api/tools"),
       getJson("/api/projects"),
       getJson("/api/bio"),
       getJson("/api/experience"),
@@ -229,6 +232,7 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
     ]);
     setFrontendStacks(cleanList<Stack>(fe));
     setBackendStacks(cleanList<Stack>(be));
+    setTools(cleanList<Stack>(toolItems));
     setProjects(cleanList<Project>(proj));
     setExperiences(sortExperience(cleanList<ExperienceItem>(exp)));
     setEducation(cleanList<EducationItem>(edu).sort((a, b) => a.sortOrder - b.sortOrder));
@@ -387,6 +391,32 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
   const deleteBackend = async (id: string) => {
     await fetch(`/api/backend-stack/${id}`, { method: "DELETE" });
     setBackendStacks((prev) => prev.filter((s) => s.id !== id));
+    await fetchAll();
+    toast.success("Deleted!");
+    router.refresh();
+  };
+
+  const addTool = async () => {
+    if (!newTool.trim()) return;
+    const res = await fetch("/api/tools", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: newTool }),
+    });
+    const created = await res.json().catch(() => null);
+    if (!res.ok || !created?.id) {
+      toast.error(created?.error || "Failed to add tool");
+      return;
+    }
+    setTools((prev) => [created, ...prev.filter((tool) => tool.id !== created.id)]);
+    setNewTool("");
+    toast.success("Tool added!");
+    router.refresh();
+  };
+
+  const deleteTool = async (id: string) => {
+    await fetch(`/api/tools/${id}`, { method: "DELETE" });
+    setTools((prev) => prev.filter((tool) => tool.id !== id));
     await fetchAll();
     toast.success("Deleted!");
     router.refresh();
@@ -908,6 +938,34 @@ export default function EditableHero({ bio, name: initialName }: { bio: string; 
                         <button
                           onClick={() => deleteBackend(s.id)}
                           aria-label={`Remove ${s.name}`}
+                          className="text-red-500 transition hover:text-red-400"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className={`${labelClass} mb-2`}>Tools</p>
+                  <div className="mb-3 flex gap-2">
+                    <input
+                      className={`${field} flex-1`}
+                      placeholder="e.g. Docker"
+                      aria-label="New tool"
+                      value={newTool}
+                      onChange={(e) => setNewTool(e.target.value)}
+                    />
+                    <Button onClick={addTool} className="shrink-0">Add</Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {tools.map((tool) => (
+                      <span key={tool.id} className={chipClass}>
+                        {tool.name}
+                        <button
+                          onClick={() => deleteTool(tool.id)}
+                          aria-label={`Remove ${tool.name}`}
                           className="text-red-500 transition hover:text-red-400"
                         >
                           <X className="h-3.5 w-3.5" />

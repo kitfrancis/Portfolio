@@ -71,6 +71,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col font-sans antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light"}catch{}`,
+          }}
+        />
         <ThemeProviderWrapper>
           {/* Desktop only. On mobile the toggle lives in the navbar's top bar. */}
           <div className="fixed top-4 right-4 z-50 hidden lg:block">
@@ -80,30 +85,30 @@ export default function RootLayout({
           <div>{children}</div>
           <Toaster />
           <ViewTracker />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "@id": "https://www.kitfrancisbesa.me/#person",
-                name: "Kit Francis Besa",
-                alternateName: ["stoick"],
-                url: "https://www.kitfrancisbesa.me",
-                description:
-                  "Kit Francis Besa is a full-stack developer and student at the University of Antique in Sibalom, Antique, Philippines.",
-                jobTitle: "Full-Stack Developer",
-                alumniOf: { "@type": "CollegeOrUniversity", name: "University of Antique" },
-                sameAs: [
-                  "https://facebook.com/kitbesa",
-                  "https://github.com/kitfrancis",
-                  "https://www.instagram.com/kititeee/",
-                  "https://www.linkedin.com/in/kitfrancis-besa-263a963b8/", 
-                ],
-              }).replace(/</g, "\\u003c"),
-            }}
-          />
         </ThemeProviderWrapper>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "@id": "https://www.kitfrancisbesa.me/#person",
+              name: "Kit Francis Besa",
+              alternateName: ["stoick"],
+              url: "https://www.kitfrancisbesa.me",
+              description:
+                "Kit Francis Besa is a full-stack developer and student at the University of Antique in Sibalom, Antique, Philippines.",
+              jobTitle: "Full-Stack Developer",
+              alumniOf: { "@type": "CollegeOrUniversity", name: "University of Antique" },
+              sameAs: [
+                "https://facebook.com/kitbesa",
+                "https://github.com/kitfrancis",
+                "https://www.instagram.com/kititeee/",
+                "https://www.linkedin.com/in/kitfrancis-besa-263a963b8/",
+              ],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

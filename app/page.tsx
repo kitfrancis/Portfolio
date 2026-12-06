@@ -109,10 +109,11 @@ const sectionLabel = "mb-7 flex items-center gap-3 font-mono text-xs uppercase t
 const rule = "h-px flex-1 bg-border";
 
 export default async function Home() {
-  const [bio, frontendStacks, backendStacks, projects, experience, education] = await Promise.all([
+  const [bio, frontendStacks, backendStacks, tools, projects, experience, education] = await Promise.all([
     safe("bio", prisma.bio.findMany({ orderBy: { createdAt: "desc" } })),
     safe("frontend", prisma.frontendStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("backend", prisma.backendStack.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("tools", prisma.tool.findMany({ orderBy: { createdAt: "desc" } })),
     safe("projects", prisma.project.findMany({ orderBy: { createdAt: "desc" }, take: 3 })),
     safe("experience", prisma.experience.findMany({ orderBy: { createdAt: "desc" } })),
     safe("education", prisma.education.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] })),
@@ -148,6 +149,7 @@ export default async function Home() {
   const groups = [
     { title: "Frontend", items: frontendStacks },
     { title: "Backend & database", items: backendStacks },
+    { title: "Tools", items: tools },
   ];
 
   return (

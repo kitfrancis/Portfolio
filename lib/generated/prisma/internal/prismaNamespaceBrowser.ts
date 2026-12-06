@@ -58,6 +58,7 @@ export const ModelName = {
   project: 'project',
   frontendStack: 'frontendStack',
   backendStack: 'backendStack',
+  tool: 'tool',
   Bio: 'Bio',
   Experience: 'Experience',
   Education: 'Education',
@@ -172,6 +173,16 @@ export const BackendStackScalarFieldEnum = {
 } as const
 
 export type BackendStackScalarFieldEnum = (typeof BackendStackScalarFieldEnum)[keyof typeof BackendStackScalarFieldEnum]
+
+
+export const ToolScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
 
 
 export const BioScalarFieldEnum = {

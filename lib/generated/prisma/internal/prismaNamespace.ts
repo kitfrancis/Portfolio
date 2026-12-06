@@ -391,6 +391,7 @@ export const ModelName = {
   project: 'project',
   frontendStack: 'frontendStack',
   backendStack: 'backendStack',
+  tool: 'tool',
   Bio: 'Bio',
   Experience: 'Experience',
   Education: 'Education',
@@ -412,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "project" | "frontendStack" | "backendStack" | "bio" | "experience" | "education" | "certification" | "pageView" | "visitorDay"
+    modelProps: "user" | "session" | "account" | "verification" | "project" | "frontendStack" | "backendStack" | "tool" | "bio" | "experience" | "education" | "certification" | "pageView" | "visitorDay"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -931,6 +932,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.backendStackCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BackendStackCountAggregateOutputType> | number
+        }
+      }
+    }
+    tool: {
+      payload: Prisma.$toolPayload<ExtArgs>
+      fields: Prisma.toolFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.toolFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.toolFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+        }
+        findFirst: {
+          args: Prisma.toolFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.toolFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+        }
+        findMany: {
+          args: Prisma.toolFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>[]
+        }
+        create: {
+          args: Prisma.toolCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+        }
+        createMany: {
+          args: Prisma.toolCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.toolCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>[]
+        }
+        delete: {
+          args: Prisma.toolDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+        }
+        update: {
+          args: Prisma.toolUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+        }
+        deleteMany: {
+          args: Prisma.toolDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.toolUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.toolUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>[]
+        }
+        upsert: {
+          args: Prisma.toolUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+        }
+        aggregate: {
+          args: Prisma.ToolAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTool>
+        }
+        groupBy: {
+          args: Prisma.toolGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToolGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.toolCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToolCountAggregateOutputType> | number
         }
       }
     }
@@ -1509,6 +1584,16 @@ export const BackendStackScalarFieldEnum = {
 export type BackendStackScalarFieldEnum = (typeof BackendStackScalarFieldEnum)[keyof typeof BackendStackScalarFieldEnum]
 
 
+export const ToolScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
+
+
 export const BioScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1792,6 +1877,7 @@ export type GlobalOmitConfig = {
   project?: Prisma.projectOmit
   frontendStack?: Prisma.frontendStackOmit
   backendStack?: Prisma.backendStackOmit
+  tool?: Prisma.toolOmit
   bio?: Prisma.BioOmit
   experience?: Prisma.ExperienceOmit
   education?: Prisma.EducationOmit

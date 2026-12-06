@@ -94,17 +94,24 @@ model backendStack {
   updatedAt DateTime @updatedAt
 }
 
-model Bio {
+model tool {
   id        String   @id @default(uuid())
   name      String
-  bio       String
-  imageUrl  String?
-  seoTitle       String @default("")
-  seoDescription String @default("")
-  ogTitle        String @default("")
-  ogDescription  String @default("")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Bio {
+  id             String   @id @default(uuid())
+  name           String
+  bio            String
+  imageUrl       String?
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+  ogTitle        String   @default("")
+  ogDescription  String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@map("bio")
 }
@@ -144,19 +151,19 @@ model Education {
 }
 
 model Certification {
-  id           String   @id @default(uuid())
-  title        String
-  issuer       String
-  issueDate    String
-  expiryDate   String?
-  credentialId String?
+  id            String   @id @default(uuid())
+  title         String
+  issuer        String
+  issueDate     String
+  expiryDate    String?
+  credentialId  String?
   credentialUrl String?
-  description  String   @default("")
-  skills       String[] @default([])
-  imageUrl     String?
-  featured     Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  description   String   @default("")
+  skills        String[] @default([])
+  imageUrl      String?
+  featured      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@map("certification")
 }
@@ -171,10 +178,9 @@ model PageView {
   @@map("page_view")
 }
 
-
 model VisitorDay {
   visitorId String
-  day       String  
+  day       String
   createdAt DateTime @default(now())
 
   @@id([visitorId, day])

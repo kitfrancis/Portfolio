@@ -77,6 +77,11 @@ export type frontendStack = Prisma.frontendStackModel
  */
 export type backendStack = Prisma.backendStackModel
 /**
+ * Model tool
+ * 
+ */
+export type tool = Prisma.toolModel
+/**
  * Model Bio
  * 
  */
