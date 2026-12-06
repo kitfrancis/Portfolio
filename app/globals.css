@@ -115,6 +115,18 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.dark[data-portfolio-style="bryl-minimal"] {
+  --background: oklch(0.145 0 0);
+  --card: oklch(0.205 0 0);
+  --popover: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --muted: oklch(0.269 0 0);
+  --accent: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+}
+
 :root[data-portfolio-style="retro-mono"] {
   --radius: 0.2rem;
   --background: oklch(0.97 0 0);
