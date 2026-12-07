@@ -47,7 +47,6 @@ export default function Navbar() {
       .catch(() => {});
   }, []);
 
-  // Philippines clock
   useEffect(() => {
     const tick = () =>
       setTime(new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit" }));
@@ -56,7 +55,6 @@ export default function Navbar() {
     return () => clearInterval(id);
   }, []);
 
-  // Scroll progress
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -67,7 +65,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Keyboard: Ctrl/Cmd+K toggles the menu, Esc closes things
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
