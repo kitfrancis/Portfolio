@@ -42,7 +42,6 @@ export default function ContactPage() {
           </h1>
 
           <div className="mt-12 border-t border-t-cyan-500">
-            {/* Email: copies the address */}
             <button onClick={copyEmail} className={rowClass} aria-label="Copy email address">
               <span className="font-mono text-xs text-muted-foreground">01</span>
               <span>
