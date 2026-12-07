@@ -190,7 +190,7 @@ export default async function Home() {
               <img
                 src={profilepic?.imageUrl || "/images/nopp.png"}
                 alt="Profile portrait"
-                className="aspect-[4/5] w-full rounded-2xl border object-cover"
+                className="aspect-4/5 w-full rounded-2xl border object-cover"
               />
             </div>
           </section>
@@ -223,7 +223,7 @@ export default async function Home() {
 
             {sortedExperience.length > 0 ? (
               <ol className="relative space-y-10">
-                <span aria-hidden className="absolute bottom-0 left-[13px] top-2 w-px bg-border" />
+                <span aria-hidden className="absolute bottom-0 left-3.25 top-2 w-px bg-border" />
                 {sortedExperience.map((e) => (
                   <li key={e.id} className="relative pl-11">
                     <span
