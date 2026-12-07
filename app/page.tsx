@@ -228,7 +228,7 @@ export default async function Home() {
                   <li key={e.id} className="relative pl-11">
                     <span
                       aria-hidden
-                      className={`absolute left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2 bg-background ${
+                      className={`absolute left-1.75 top-2 h-3.5 w-3.5 rounded-full border-2 bg-background ${
                         e.current ? "border-emerald-400" : "border-border"
                       }`}
                     />
