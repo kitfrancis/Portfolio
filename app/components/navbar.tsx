@@ -208,7 +208,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-              {/* Mobile menu */}
+               
         <div
           id="mobile-menu"
           aria-hidden={!isMenuOpen}
