@@ -1,6 +1,3 @@
-// app/certificate/page.tsx
-// Server component: metadata, SEO data, heading and saved certifications.
-// The interactive accordion lives in ./certification-list.tsx
 
 import type { Metadata } from "next";
 import prisma from "@/lib/db";
