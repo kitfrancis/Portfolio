@@ -371,7 +371,7 @@ export default async function Home() {
                           </p>
                         )}
                       </div>
-                      <span className="shrink-0 font-mono text-xs text-muted-foreground sm:max-w-[7rem] sm:text-right">
+                      <span className="shrink-0 font-mono text-xs text-muted-foreground sm:max-w-28 sm:text-right">
                         {e.years}
                       </span>
                     </div>
