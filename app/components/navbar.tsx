@@ -152,17 +152,18 @@ export default function Navbar() {
       {/* Desktop sidebar */}
       <nav aria-label="Main" className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r bg-background lg:flex">
         <div className="flex flex-1 flex-col overflow-y-auto px-6 py-8">
-          <div className="flex items-center gap-3">
-             <img
+          <div className="flex flex-col items-center gap-1">
+             {/* <img
             className="h-20 w-20 rounded-full border-2 border-cyan-500/60 object-cover"
             src={imageUrl}
             alt={`${name} profile`}
-          />
+          /> */}
+           <h1 className="mt-4 text-lg font-bold leading-tight">{name}</h1>
+          <p className="font-mono text-xs text-muted-foreground">Software Engineering</p>
           </div>
          
-          <h1 className="mt-4 text-lg font-bold leading-tight">{name}</h1>
-          <p className="font-mono text-xs text-muted-foreground">Software Engineering</p>
-
+         
+              <hr className=" mt-5 w-full border-t border-border" />
           <div className="mt-8 flex flex-col gap-1">{navLinks}</div>
           <div className="mt-6">{paletteButton}</div>
 
