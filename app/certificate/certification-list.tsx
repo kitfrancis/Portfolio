@@ -1,8 +1,4 @@
 "use client";
-
-// app/certificate/certification-list.tsx
-// Numbered accordion with issuer filter pills, styled to match the Projects page.
-
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Award, Check, Copy, ExternalLink, Plus, X } from "lucide-react";
@@ -11,8 +7,8 @@ export type Certification = {
   id: string;
   title: string;
   issuer: string;
-  issueDate: string; // yyyy-mm
-  expiryDate?: string | null; // yyyy-mm, empty when it doesn't expire
+  issueDate: string; 
+  expiryDate?: string | null;
   credentialId?: string | null;
   credentialUrl?: string | null;
   description?: string | null;
@@ -52,7 +48,7 @@ export default function CertificationList({ certifications }: { certifications: 
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 1500);
     } catch {
-      // Clipboard can be blocked; the ID is still visible to copy by hand.
+      
     }
   }
 
