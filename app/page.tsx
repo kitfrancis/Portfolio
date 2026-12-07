@@ -344,7 +344,7 @@ export default async function Home() {
             </p>
 
             <ol className="relative space-y-6">
-              <span aria-hidden className="absolute bottom-0 left-[13px] top-2 w-px bg-border" />
+              <span aria-hidden className="absolute bottom-0 left-3.25 top-2 w-px bg-border" />
               {academicJourney.map((e, i) => (
                 <li key={e.school} className="relative pl-11">
                   <span
