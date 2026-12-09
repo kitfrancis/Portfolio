@@ -166,6 +166,7 @@ export default function EditableHero({
 }: {
   bio: string;
   name: string;
+  tagline: string;
   availability: string;
 }) {
   const { data: session } = useSession();
