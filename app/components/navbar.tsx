@@ -161,7 +161,7 @@ export default function Navbar() {
             alt={`${name} profile`}
           /> */}
            <h1 className="mt-4 text-lg font-bold leading-tight">{name}</h1>
-          <p className="font-mono text-xs text-muted-foreground">Software Engineering</p>
+          <p className="font-mono text-xs text-muted-foreground">{tagline}</p>
           </div>
          
          
