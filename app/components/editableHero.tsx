@@ -162,6 +162,7 @@ export default function EditableHero({
   bio,
   name: initialName,
   availability: initialAvailability,
+  tagline: initialTagline,
 }: {
   bio: string;
   name: string;
@@ -178,6 +179,7 @@ export default function EditableHero({
   const [bioText, setBioText] = useState(bio);
   const [name, setName] = useState(initialName);
   const [availability, setAvailability] = useState(initialAvailability);
+  const [tagline, setTagline] = useState(initialTagline);
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
   const [ogTitle, setOgTitle] = useState("");
@@ -219,10 +221,13 @@ export default function EditableHero({
   const [editingCertificationId, setEditingCertificationId] = useState<string | null>(null);
   const [savingCertification, setSavingCertification] = useState(false);
 
+  
+
   useEffect(() => {
     setBioText(bio);
     setName(initialName);
     setAvailability(initialAvailability);
+    setTagline(initialTagline);
   }, [bio, initialName, initialAvailability]);
 
   useEffect(() => {
@@ -850,7 +855,10 @@ export default function EditableHero({
                   <input
                     id="e-Tagline"
                     className={field}
-                    />
+                    value={tagline}
+                    onChange={(e) => setTagline(e.target.value)}
+                    placeholder="Full-Stack Developer"
+                  />
                   <label htmlFor="e-bio" className={labelClass}>Bio</label>
                   <textarea
                     id="e-bio"
