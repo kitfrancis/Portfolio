@@ -104,7 +104,7 @@ model tool {
 model Bio {
   id             String   @id @default(uuid())
   name           String
-  tagline        String
+  tagline        String   @default("Fullstack Developer")
   bio            String
   availability   String   @default("Available for internships & collabs • Antique, PH")
   imageUrl       String?
