@@ -329,6 +329,7 @@ export default function EditableHero({
         return;
       }
       toast.success("Bio saved!");
+      window.dispatchEvent(new Event("bioUpdated"));
       router.refresh();
     } catch {
       toast.error("Could not reach the server. Check your connection and try again.");
