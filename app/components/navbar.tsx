@@ -43,6 +43,7 @@ export default function Navbar() {
       .then((r) => r.json())
       .then((data) => {
         if (data?.name) setName(data.name);
+        if (data?.tagline) setTagline(data.tagline);
         if (data?.imageUrl) setImageUrl(data.imageUrl);
       })
       .catch(() => {});
