@@ -349,6 +349,7 @@ export default function EditableHero({
           name,
           bio: bioText,
           availability,
+          tagline,
           imageUrl,
           seoTitle,
           seoDescription,
