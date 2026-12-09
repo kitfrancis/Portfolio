@@ -846,6 +846,11 @@ export default function EditableHero({
                   />
                   <label htmlFor="e-name" className={labelClass}>Name</label>
                   <input id="e-name" className={field} value={name} onChange={(e) => setName(e.target.value)} />
+                  <label htmlFor="e-Tagline" className={labelClass}>Tagline</label>
+                  <input
+                    id="e-Tagline"
+                    className={field}
+                    />
                   <label htmlFor="e-bio" className={labelClass}>Bio</label>
                   <textarea
                     id="e-bio"
