@@ -26,6 +26,8 @@ export async function POST(req: Request) {
         typeof body.availability === "string"
           ? body.availability.trim()
           : "Available for internships & collabs • Antique, PH",
+        tagline: typeof body.tagline === "string" ? body.tagline.trim()
+          : "Fullstack Developer",
       imageUrl: body.imageUrl,
       seoTitle: typeof body.seoTitle === "string" ? body.seoTitle : "",
       seoDescription: typeof body.seoDescription === "string" ? body.seoDescription : "",
