@@ -17,6 +17,7 @@ const links = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [name, setName] = useState("Kit Francis Besa");
+  const [tagline, setTagline] = useState("Fullstack Developer");
   const [imageUrl, setImageUrl] = useState("/images/nopp.png");
   const [time, setTime] = useState("");
   const [progress, setProgress] = useState(0);
