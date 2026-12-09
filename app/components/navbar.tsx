@@ -38,8 +38,9 @@ export default function Navbar() {
 
   useEffect(() => setIsMenuOpen(false), [pathname]);
 
-  useEffect(() => {
-    fetch("/api/bio")
+ useEffect(() => {
+  const load = () =>
+    fetch("/api/bio", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
         if (data?.name) setName(data.name);
@@ -47,7 +48,10 @@ export default function Navbar() {
         if (data?.imageUrl) setImageUrl(data.imageUrl);
       })
       .catch(() => {});
-  }, []);
+  load();
+  window.addEventListener("bio-updated", load);
+  return () => window.removeEventListener("bio-updated", load);
+}, []);
 
   useEffect(() => {
     const tick = () =>
