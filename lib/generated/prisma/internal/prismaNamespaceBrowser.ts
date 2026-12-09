@@ -188,6 +188,7 @@ export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof Tool
 export const BioScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  tagline: 'tagline',
   bio: 'bio',
   availability: 'availability',
   imageUrl: 'imageUrl',

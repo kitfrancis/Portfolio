@@ -175,6 +175,7 @@ export default async function Home() {
                 name={bio[0]?.name ?? ""}
                 bio={bio[0]?.bio ?? ""}
                 availability={availability}
+                tagline={bio[0]?.tagline ?? ""}
               />
               <div className="mt-2 flex flex-wrap gap-3">
                 <Button asChild className="rounded-lg px-5">
