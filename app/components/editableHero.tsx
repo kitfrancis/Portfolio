@@ -256,6 +256,7 @@ export default function EditableHero({
     if (bioData && !bioData.error) {
       setBioText(bioData.bio || "");
       setName(bioData.name || "");
+      setTagline(bioData.tagline || "");
       setAvailability(bioData.availability || "");
       setSeoTitle(bioData.seoTitle || "");
       setSeoDescription(bioData.seoDescription || "");
