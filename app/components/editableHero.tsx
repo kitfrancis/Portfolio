@@ -503,6 +503,9 @@ export default function EditableHero({
           imageUrl: newProject.imageUrl,
           category: newProject.category,
           stack: newProject.stackText.split(",").map((t) => t.trim()).filter(Boolean),
+          liveUrl: newProject.liveUrl.trim || null,
+          repoUrl: newProject.repoUrl.trim || null,
+          status: newProject.status || "active",
         }),
       });
       const saved = await res.json().catch(() => null);
