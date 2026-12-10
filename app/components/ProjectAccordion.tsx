@@ -146,6 +146,7 @@ export default function ProjectAccordion({
                           {p.category}
                         </span>
                       )}
+                      <pre className="text-xs">{JSON.stringify({ l: p.liveUrl, r: p.repoUrl, s: p.status })}</pre>
                                             <ProjectLinks p={p} />
                     </div>
                     <img
