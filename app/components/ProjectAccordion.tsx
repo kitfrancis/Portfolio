@@ -51,7 +51,9 @@ function ProjectLinks({ p }: { p: Item }) {
 
   return (
     <div className="mt-5 flex flex-wrap gap-3">
-      {status === "wip" ? (
+            {status === "soon" ? (
+        <SoonButton label="Download APK" />
+      ) : status === "wip" ? (
         <Button disabled className="rounded-lg font-mono text-xs">In progress</Button>
       ) : status === "offline" ? (
         <Button disabled className="rounded-lg font-mono text-xs">Offline</Button>
