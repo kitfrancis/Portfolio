@@ -60,17 +60,35 @@ function ProjectPreview({ p }: { p: Item }) {
   const src = p.imageUrl || "/images/nopp.png";
   const isMobile = p.category?.toLowerCase() === "mobile";
 
-  if (isMobile) {
+   if (isMobile) {
     return (
-      <div className="mx-auto w-full max-w-44 self-start rounded-[2rem] border-4 bg-card p-1.5 sm:mx-0 sm:justify-self-end">
-        <div className="relative overflow-hidden rounded-[1.5rem]">
-          {/* Dynamic Island + front camera */}
-          <div className="absolute left-1/2 top-2 z-10 flex h-4 w-14 -translate-x-1/2 items-center justify-end rounded-full bg-black pr-1.5">
-            <span className="size-1.5 rounded-full bg-zinc-700 ring-1 ring-zinc-600" />
+      <div className="relative mx-auto w-full max-w-44 self-start sm:mx-0 sm:justify-self-end">
+        {/* Side buttons */}
+        <span className="absolute -left-0.5 top-16 h-5 w-0.75 rounded-l bg-zinc-600" />
+        <span className="absolute -left-0.5 top-24 h-9 w-0.75 rounded-l bg-zinc-600" />
+        <span className="absolute -left-0.5 top-36 h-9 w-0.75 rounded-l bg-zinc-600" />
+        <span className="absolute -right-0.5 top-28 h-14 w-0.75 rounded-r bg-zinc-600" />
+
+        {/* Metal edge */}
+        <div className="rounded-[2.4rem] bg-linear-to-b from-zinc-500 via-zinc-700 to-zinc-600 p-0.75 shadow-2xl shadow-black/60 ring-1 ring-white/10">
+          {/* Bezel */}
+          <div className="rounded-[2.2rem] bg-black p-1.5">
+            {/* Screen */}
+            <div className="relative overflow-hidden rounded-[1.8rem] bg-black">
+              <img src={src} alt={`${p.title} cover`} loading="lazy" className="block w-full" />
+
+              {/* Dynamic Island + front camera */}
+              <div className="absolute left-1/2 top-0.75 z-10 h-3.5 w-9 -translate-x-1/2 rounded-full bg-black">
+                <span className="absolute right-1.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-zinc-900 ring-1 ring-indigo-900/70" />
+              </div>
+
+              {/* Home indicator */}
+              <div className="absolute bottom-1 left-1/2 z-10 h-1 w-14 -translate-x-1/2 rounded-full bg-white/70" />
+
+              {/* Glass reflection */}
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-transparent" />
+            </div>
           </div>
-          <img src={src} alt={`${p.title} cover`} loading="lazy" className="aspect-9/16 w-full object-cover" />
-          {/* Home indicator */}
-          <div className="absolute bottom-1.5 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-white/70" />
         </div>
       </div>
     );
