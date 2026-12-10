@@ -45,7 +45,6 @@ function SoonButton({ label }: { label: string }) {
   );
 }
 
-
 function ProjectPreview({ p }: { p: Item }) {
   const src = p.imageUrl || "/images/nopp.png";
   const isMobile = p.category?.toLowerCase() === "mobile";
@@ -82,11 +81,11 @@ function ProjectPreview({ p }: { p: Item }) {
 
 function ProjectLinks({ p }: { p: Item }) {
   const isMobile = p.category?.toLowerCase() === "mobile";
-  const status = p.status ?? "live";
+  const status = p.status ?? "active";
 
   return (
     <div className="mt-5 flex flex-wrap gap-3">
-            {status === "soon" ? (
+      {status === "soon" ? (
         <SoonButton label="Download APK" />
       ) : status === "wip" ? (
         <Button disabled className="rounded-lg font-mono text-xs">In progress</Button>
@@ -142,7 +141,10 @@ export default function ProjectAccordion({
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {c}
+              <span className="capitalize">{c}</span>{" "}
+              <span className="opacity-60">
+                {c === "all" ? projects.length : projects.filter((p) => p.category === c).length}
+              </span>
             </button>
           ))}
         </div>
@@ -167,19 +169,33 @@ export default function ProjectAccordion({
                 />
                 <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="block text-lg font-bold tracking-tight sm:text-xl">{p.title}</span>
+                  <span className="block text-lg font-bold tracking-tight sm:text-xl">
+                    {p.title}
+                    <span
+                      aria-hidden
+                      className={`ml-2 inline-block size-1.5 rounded-full align-middle ${
+                        p.status === "wip" || p.status === "soon"
+                          ? "bg-amber-400"
+                          : p.status === "offline"
+                            ? "bg-red-500"
+                            : "bg-emerald-400"
+                      }`}
+                    />
+                  </span>
                   {!open && (
                     <span className="mt-1 line-clamp-1 text-sm text-muted-foreground">{p.description}</span>
                   )}
                 </span>
-                {p.category && (
-  <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] capitalize text-cyan-600 dark:text-cyan-400">
-    {p.category}
-  </span>
-)}
+                {p.category ? (
+                  <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] capitalize text-cyan-600 dark:text-cyan-400">
+                    {p.category}
+                  </span>
+                ) : (
+                  <span aria-hidden />
+                )}
                 <span
                   aria-hidden
-                  className={`font-mono text-2xl text-muted-foreground transition-transform duration-300 ${
+                  className={`w-5 text-center font-mono text-2xl text-muted-foreground transition-transform duration-300 ${
                     open ? "rotate-45 text-cyan-500" : ""
                   }`}
                 >
@@ -210,17 +226,11 @@ export default function ProjectAccordion({
                           ))}
                         </div>
                       )}
-                                            <ProjectLinks p={p} />
+
+                      <ProjectLinks p={p} />
                     </div>
-                    <div className=" flex flex-start overflow-hidden rounded-xl border bg-card">
-  
-  <ProjectPreview p={p} /><img
-    src={p.imageUrl || "/images/nopp.png"}
-    alt={`${p.title} cover`}
-    loading="lazy"
-    className="aspect-video w-full object-cover transition duration-500 hover:scale-105"
-  />
-</div>
+
+                    <ProjectPreview p={p} />
                   </div>
                 </div>
               </div>
