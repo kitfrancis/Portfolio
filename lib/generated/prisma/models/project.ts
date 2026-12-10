@@ -30,6 +30,9 @@ export type ProjectMinAggregateOutputType = {
   description: string | null
   imageUrl: string | null
   category: string | null
+  liveUrl: string | null
+  repoUrl: string | null
+  status: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,6 +43,9 @@ export type ProjectMaxAggregateOutputType = {
   description: string | null
   imageUrl: string | null
   category: string | null
+  liveUrl: string | null
+  repoUrl: string | null
+  status: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +56,9 @@ export type ProjectCountAggregateOutputType = {
   description: number
   imageUrl: number
   category: number
+  liveUrl: number
+  repoUrl: number
+  status: number
   createdAt: number
   updatedAt: number
   stack: number
@@ -63,6 +72,9 @@ export type ProjectMinAggregateInputType = {
   description?: true
   imageUrl?: true
   category?: true
+  liveUrl?: true
+  repoUrl?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -73,6 +85,9 @@ export type ProjectMaxAggregateInputType = {
   description?: true
   imageUrl?: true
   category?: true
+  liveUrl?: true
+  repoUrl?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -83,6 +98,9 @@ export type ProjectCountAggregateInputType = {
   description?: true
   imageUrl?: true
   category?: true
+  liveUrl?: true
+  repoUrl?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
   stack?: true
@@ -167,6 +185,9 @@ export type ProjectGroupByOutputType = {
   description: string
   imageUrl: string
   category: string
+  liveUrl: string | null
+  repoUrl: string | null
+  status: string
   createdAt: Date
   updatedAt: Date
   stack: string[]
@@ -199,6 +220,9 @@ export type projectWhereInput = {
   description?: Prisma.StringFilter<"project"> | string
   imageUrl?: Prisma.StringFilter<"project"> | string
   category?: Prisma.StringFilter<"project"> | string
+  liveUrl?: Prisma.StringNullableFilter<"project"> | string | null
+  repoUrl?: Prisma.StringNullableFilter<"project"> | string | null
+  status?: Prisma.StringFilter<"project"> | string
   createdAt?: Prisma.DateTimeFilter<"project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"project"> | Date | string
   stack?: Prisma.StringNullableListFilter<"project">
@@ -210,6 +234,9 @@ export type projectOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  repoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   stack?: Prisma.SortOrder
@@ -224,6 +251,9 @@ export type projectWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"project"> | string
   imageUrl?: Prisma.StringFilter<"project"> | string
   category?: Prisma.StringFilter<"project"> | string
+  liveUrl?: Prisma.StringNullableFilter<"project"> | string | null
+  repoUrl?: Prisma.StringNullableFilter<"project"> | string | null
+  status?: Prisma.StringFilter<"project"> | string
   createdAt?: Prisma.DateTimeFilter<"project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"project"> | Date | string
   stack?: Prisma.StringNullableListFilter<"project">
@@ -235,6 +265,9 @@ export type projectOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  repoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   stack?: Prisma.SortOrder
@@ -252,6 +285,9 @@ export type projectScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"project"> | string
   imageUrl?: Prisma.StringWithAggregatesFilter<"project"> | string
   category?: Prisma.StringWithAggregatesFilter<"project"> | string
+  liveUrl?: Prisma.StringNullableWithAggregatesFilter<"project"> | string | null
+  repoUrl?: Prisma.StringNullableWithAggregatesFilter<"project"> | string | null
+  status?: Prisma.StringWithAggregatesFilter<"project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"project"> | Date | string
   stack?: Prisma.StringNullableListFilter<"project">
@@ -263,6 +299,9 @@ export type projectCreateInput = {
   description: string
   imageUrl: string
   category?: string
+  liveUrl?: string | null
+  repoUrl?: string | null
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   stack?: Prisma.projectCreatestackInput | string[]
@@ -274,6 +313,9 @@ export type projectUncheckedCreateInput = {
   description: string
   imageUrl: string
   category?: string
+  liveUrl?: string | null
+  repoUrl?: string | null
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   stack?: Prisma.projectCreatestackInput | string[]
@@ -285,6 +327,9 @@ export type projectUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stack?: Prisma.projectUpdatestackInput | string[]
@@ -296,6 +341,9 @@ export type projectUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stack?: Prisma.projectUpdatestackInput | string[]
@@ -307,6 +355,9 @@ export type projectCreateManyInput = {
   description: string
   imageUrl: string
   category?: string
+  liveUrl?: string | null
+  repoUrl?: string | null
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   stack?: Prisma.projectCreatestackInput | string[]
@@ -318,6 +369,9 @@ export type projectUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stack?: Prisma.projectUpdatestackInput | string[]
@@ -329,6 +383,9 @@ export type projectUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stack?: Prisma.projectUpdatestackInput | string[]
@@ -348,6 +405,9 @@ export type projectCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  liveUrl?: Prisma.SortOrder
+  repoUrl?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   stack?: Prisma.SortOrder
@@ -359,6 +419,9 @@ export type projectMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  liveUrl?: Prisma.SortOrder
+  repoUrl?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -369,6 +432,9 @@ export type projectMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  liveUrl?: Prisma.SortOrder
+  repoUrl?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -390,6 +456,9 @@ export type projectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   imageUrl?: boolean
   category?: boolean
+  liveUrl?: boolean
+  repoUrl?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   stack?: boolean
@@ -401,6 +470,9 @@ export type projectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   imageUrl?: boolean
   category?: boolean
+  liveUrl?: boolean
+  repoUrl?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   stack?: boolean
@@ -412,6 +484,9 @@ export type projectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   imageUrl?: boolean
   category?: boolean
+  liveUrl?: boolean
+  repoUrl?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   stack?: boolean
@@ -423,12 +498,15 @@ export type projectSelectScalar = {
   description?: boolean
   imageUrl?: boolean
   category?: boolean
+  liveUrl?: boolean
+  repoUrl?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   stack?: boolean
 }
 
-export type projectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "imageUrl" | "category" | "createdAt" | "updatedAt" | "stack", ExtArgs["result"]["project"]>
+export type projectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "imageUrl" | "category" | "liveUrl" | "repoUrl" | "status" | "createdAt" | "updatedAt" | "stack", ExtArgs["result"]["project"]>
 
 export type $projectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "project"
@@ -439,6 +517,9 @@ export type $projectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string
     imageUrl: string
     category: string
+    liveUrl: string | null
+    repoUrl: string | null
+    status: string
     createdAt: Date
     updatedAt: Date
     stack: string[]
@@ -870,6 +951,9 @@ export interface projectFieldRefs {
   readonly description: Prisma.FieldRef<"project", 'String'>
   readonly imageUrl: Prisma.FieldRef<"project", 'String'>
   readonly category: Prisma.FieldRef<"project", 'String'>
+  readonly liveUrl: Prisma.FieldRef<"project", 'String'>
+  readonly repoUrl: Prisma.FieldRef<"project", 'String'>
+  readonly status: Prisma.FieldRef<"project", 'String'>
   readonly createdAt: Prisma.FieldRef<"project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"project", 'DateTime'>
   readonly stack: Prisma.FieldRef<"project", 'String[]'>

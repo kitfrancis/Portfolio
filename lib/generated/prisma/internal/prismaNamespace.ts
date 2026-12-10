@@ -1556,6 +1556,9 @@ export const ProjectScalarFieldEnum = {
   description: 'description',
   imageUrl: 'imageUrl',
   category: 'category',
+  liveUrl: 'liveUrl',
+  repoUrl: 'repoUrl',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   stack: 'stack'
