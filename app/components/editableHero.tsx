@@ -472,6 +472,9 @@ export default function EditableHero({
       imageUrl: p.imageUrl || "",
       category: p.category || "web",
       stackText: (p.stack ?? []).join(", "),
+      liveUrl: p.liveUrl || "",
+      repoUrl: p.repoUrl || "",
+      status: p.status || "active",
     });
     // Form sits above the list, so bring it into view
     requestAnimationFrame(() =>
