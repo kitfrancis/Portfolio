@@ -1119,6 +1119,33 @@ export default function EditableHero({
                     <option value="other">Other</option>
                   </select>
                   <div className="flex gap-2">
+                                      <input
+                    className={field}
+                    type="url"
+                    placeholder="Live site or APK link (optional)"
+                    aria-label="Live site or APK link"
+                    value={newProject.liveUrl}
+                    onChange={(e) => setNewProject((p) => ({ ...p, liveUrl: e.target.value }))}
+                  />
+                  <input
+                    className={field}
+                    type="url"
+                    placeholder="Source code link (optional)"
+                    aria-label="Source code link"
+                    value={newProject.repoUrl}
+                    onChange={(e) => setNewProject((p) => ({ ...p, repoUrl: e.target.value }))}
+                  />
+                  <select
+                    className={field}
+                    aria-label="Project status"
+                    value={newProject.status}
+                    onChange={(e) => setNewProject((p) => ({ ...p, status: e.target.value }))}
+                  >
+                    <option value="active">Active (show button)</option>
+                    <option value="soon">Available soon</option>
+                    <option value="wip">In progress</option>
+                    <option value="offline">Offline</option>
+                  </select>
                     <Button onClick={saveProject} disabled={savingProject} className="flex-1">
                       {savingProject ? "Saving..." : editingProjectId ? "Save changes" : "Add project"}
                     </Button>
