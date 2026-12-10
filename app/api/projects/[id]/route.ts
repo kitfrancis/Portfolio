@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from "next/server";
 import prisma from "@/lib/db";
 import { requireSession } from "@/lib/require-session";
+import { cleanUrl, cleanStatus } from "@/lib/project-fields";
 
 export async function DELETE(
   request: NextRequest,
@@ -29,7 +30,7 @@ export async function PUT(
   try {
     const { id } = await params;
     const body = await req.json();
-    const { title, description, imageUrl, category, stack } = body;
+    const { title, description, imageUrl, category, stack, liveUrl, repoUrl, status } = body;
 
     if (typeof title !== "string" || !title.trim()) {
       return NextResponse.json({ error: "Title is required" }, { status: 400 });
@@ -42,6 +43,9 @@ export async function PUT(
         description,
         imageUrl,
         category,
+                ...(liveUrl !== undefined && { liveUrl: cleanUrl(liveUrl) }),
+        ...(repoUrl !== undefined && { repoUrl: cleanUrl(repoUrl) }),
+        ...(status !== undefined && { status: cleanStatus(status) }),
         // Only touch stack when it was actually sent
         ...(Array.isArray(stack) && {
           stack: stack.map((t: unknown) => String(t).trim()).filter(Boolean),
