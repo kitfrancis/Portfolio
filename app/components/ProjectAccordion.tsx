@@ -129,7 +129,7 @@ export default function ProjectAccordion({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="grid gap-5 pb-7 pl-0 sm:grid-cols-[1fr_12rem] sm:pl-14">
+                  <div className="grid gap-5 pb-7 pl-0 sm:grid-cols-[1fr_rem] sm:pl-14">
                     <div>
                       <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{p.description}</p>
 
@@ -138,18 +138,12 @@ export default function ProjectAccordion({
                           {p.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-md border bg-background px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                              className="rounded-md border bg-background px-2 py-0.5 font-mono text-xs text-muted-foreground transition hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400"
                             >
                               {tech}
                             </span>
                           ))}
                         </div>
-                      )}
-
-                      {p.category && (
-                        <span className="mt-4 inline-block rounded-md border px-2.5 py-1 font-mono text-xs text-muted-foreground">
-                          {p.category}
-                        </span>
                       )}
                                             <ProjectLinks p={p} />
                     </div>
