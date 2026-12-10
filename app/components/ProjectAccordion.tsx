@@ -17,6 +17,34 @@ type Item = {
   status?: string | null;
 };
 
+function SoonButton({ label }: { label: string }) {
+  const [show, setShow] = useState(false);
+
+  return (
+    <span className="group relative inline-block">
+      <Button
+        type="button"
+        aria-disabled="true"
+        onClick={() => {
+          setShow(true);
+          setTimeout(() => setShow(false), 2000);
+        }}
+        className="cursor-not-allowed rounded-lg font-mono text-xs opacity-60"
+      >
+        {label} <Download className="size-3.5" />
+      </Button>
+      <span
+        role="tooltip"
+        className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-2.5 py-1 font-mono text-[11px] text-popover-foreground shadow transition ${
+          show ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+        }`}
+      >
+        Available soon
+      </span>
+    </span>
+  );
+}
+
 function ProjectLinks({ p }: { p: Item }) {
   const isMobile = p.category?.toLowerCase() === "mobile";
   const status = p.status ?? "live";
