@@ -211,13 +211,7 @@ export default function EditableHero({
   const [newTool, setNewTool] = useState("");
 
   const [projects, setProjects] = useState<Project[]>([]);
-  const [newProject, setNewProject] = useState({
-    title: "",
-    description: "",
-    imageUrl: "",
-    category: "web",
-    stackText: "",
-  });
+  const [newProject, setNewProject] = useState(emptyProject);
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [savingProject, setSavingProject] = useState(false);
 
@@ -235,6 +229,7 @@ export default function EditableHero({
   const [certificationForm, setCertificationForm] = useState(emptyCertification);
   const [editingCertificationId, setEditingCertificationId] = useState<string | null>(null);
   const [savingCertification, setSavingCertification] = useState(false);
+  
 
   
 
