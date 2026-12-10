@@ -457,7 +457,10 @@ export default function EditableHero({
   };
 
   const resetProjectForm = () => {
-    setNewProject({ title: "", description: "", imageUrl: "", category: "web", stackText: "" });
+      const resetProjectForm = () => {
+    setNewProject(emptyProject);
+    setEditingProjectId(null);
+  };
     setEditingProjectId(null);
   };
 
