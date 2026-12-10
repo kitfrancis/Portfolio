@@ -147,7 +147,7 @@ export default function ProjectAccordion({
                       )}
                                             <ProjectLinks p={p} />
                     </div>
-                    <div className="overflow-hidden rounded-xl border bg-card">
+                    <div className=" flex flex-start overflow-hidden rounded-xl border bg-card">
   <img
     src={p.imageUrl || "/images/nopp.png"}
     alt={`${p.title} cover`}
