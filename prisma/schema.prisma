@@ -75,6 +75,7 @@ model project {
   imageUrl    String
   category    String   @default("web")
   liveUrl     String?
+  repoUrl     String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
