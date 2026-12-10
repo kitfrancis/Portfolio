@@ -456,11 +456,9 @@ export default function EditableHero({
     router.refresh();
   };
 
-  const resetProjectForm = () => {
+
       const resetProjectForm = () => {
     setNewProject(emptyProject);
-    setEditingProjectId(null);
-  };
     setEditingProjectId(null);
   };
 
