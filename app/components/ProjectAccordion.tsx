@@ -147,12 +147,14 @@ export default function ProjectAccordion({
                       )}
                                             <ProjectLinks p={p} />
                     </div>
-                    <img
-                      src={p.imageUrl || "/images/nopp.png"}
-                      alt={`${p.title} cover`}
-                      loading="lazy"
-                      className="aspect-video w-full rounded-xl border object-cover sm:h-28 sm:aspect-auto"
-                    />
+                    <div className="overflow-hidden rounded-xl border bg-card">
+  <img
+    src={p.imageUrl || "/images/nopp.png"}
+    alt={`${p.title} cover`}
+    loading="lazy"
+    className="aspect-video w-full object-cover transition duration-500 hover:scale-105"
+  />
+</div>
                   </div>
                 </div>
               </div>
