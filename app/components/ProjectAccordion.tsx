@@ -104,7 +104,7 @@ export default function ProjectAccordion({
                 <span>
                   <span className="block text-lg font-bold tracking-tight sm:text-xl">{p.title}</span>
                   {!open && (
-                    <span className="mt-1 line-clamp-1 block text-sm text-muted-foreground">{p.description}</span>
+                    <span className="mt-1 line-clamp-1 text-sm text-muted-foreground">{p.description}</span>
                   )}
                 </span>
                 <span
