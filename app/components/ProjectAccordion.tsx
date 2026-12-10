@@ -146,6 +146,7 @@ export default function ProjectAccordion({
                           {p.category}
                         </span>
                       )}
+                                            <ProjectLinks p={p} />
                     </div>
                     <img
                       src={p.imageUrl || "/images/nopp.png"}
