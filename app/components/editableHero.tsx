@@ -25,6 +25,9 @@ type Project = {
   imageUrl: string;
   category: string;
   stack?: string[];
+  liveUrl?: string | null;
+  repoUrl?: string | null;
+  status?: string | null;
 };
 
 type Stack = { id: string; name: string };
