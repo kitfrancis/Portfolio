@@ -1115,8 +1115,9 @@ export default function EditableHero({
                     <option value="web">Web</option>
                     <option value="mobile">Mobile</option>
                     <option value="other">Other</option>
+                    
                   </select>
-                  <div className="flex gap-2">
+                  
                                       <input
                     className={field}
                     type="url"
@@ -1144,6 +1145,7 @@ export default function EditableHero({
                     <option value="wip">In progress</option>
                     <option value="offline">Offline</option>
                   </select>
+                  <div className="flex gap-2">
                     <Button onClick={saveProject} disabled={savingProject} className="flex-1">
                       {savingProject ? "Saving..." : editingProjectId ? "Save changes" : "Add project"}
                     </Button>
