@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   }
   try {
     const body = await request.json();
-    const { title, description, imageUrl, category, stack } = body;
+    const { title, description, imageUrl, category, stack, liveUrl, repoUrl, status } = body;
 
     if (!title || !description || !imageUrl) {
       return NextResponse.json(
@@ -44,6 +44,9 @@ export async function POST(request: Request) {
         imageUrl,
         category: category || "web",
         stack: cleanStack,
+        liveUrl: cleanUrl(liveUrl),
+        repoUrl: cleanUrl(repoUrl),
+        status: cleanStatus(status),
       },
     });
 
