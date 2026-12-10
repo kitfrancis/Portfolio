@@ -72,6 +72,17 @@ type CertificationItem = {
   featured: boolean;
 };
 
+const emptyProject = {
+  title: "",
+  description: "",
+  imageUrl: "",
+  category: "web",
+  stackText: "",
+  liveUrl: "",
+  repoUrl: "",
+  status: "active",
+};
+
 const emptyExperience = {
   type: "",
   title: "",
