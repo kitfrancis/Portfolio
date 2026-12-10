@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { requireSession } from "@/lib/require-session";
+import { cleanUrl, cleanStatus } from "@/lib/project-fields";
 
 export async function GET() {
   try {
