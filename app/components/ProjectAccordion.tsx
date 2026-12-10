@@ -17,6 +17,17 @@ type Item = {
   status?: string | null;
 };
 
+const STATUS_META: Record<string, { color: string; label: string }> = {
+  active: { color: "#34d399", label: "Live" },
+  soon: { color: "#fbbf24", label: "Coming soon" },
+  wip: { color: "#fbbf24", label: "In progress" },
+  offline: { color: "#ef4444", label: "Offline" },
+};
+
+function statusMeta(status?: string | null) {
+  return STATUS_META[status ?? "active"] ?? STATUS_META.active;
+}
+
 function SoonButton({ label }: { label: string }) {
   const [show, setShow] = useState(false);
 
@@ -51,13 +62,13 @@ function ProjectPreview({ p }: { p: Item }) {
 
   if (isMobile) {
     return (
-      <div className="mx-auto w-full max-w-[11rem] self-start rounded-[2rem] border-4 bg-card p-1.5 sm:mx-0 sm:justify-self-end">
+      <div className="mx-auto w-full max-w-44 self-start rounded-[2rem] border-4 bg-card p-1.5 sm:mx-0 sm:justify-self-end">
         <div className="relative overflow-hidden rounded-[1.5rem]">
           {/* Dynamic Island + front camera */}
           <div className="absolute left-1/2 top-2 z-10 flex h-4 w-14 -translate-x-1/2 items-center justify-end rounded-full bg-black pr-1.5">
             <span className="size-1.5 rounded-full bg-zinc-700 ring-1 ring-zinc-600" />
           </div>
-          <img src={src} alt={`${p.title} cover`} loading="lazy" className="aspect-[9/16] w-full object-cover" />
+          <img src={src} alt={`${p.title} cover`} loading="lazy" className="aspect-9/16 w-full object-cover" />
           {/* Home indicator */}
           <div className="absolute bottom-1.5 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-white/70" />
         </div>
@@ -159,6 +170,7 @@ export default function ProjectAccordion({
       <ul className="border-t">
         {visible.map((p, i) => {
           const open = openId === p.id;
+          const meta = statusMeta(p.status);
           return (
             <li key={p.id} className="border-b">
               <button
@@ -178,14 +190,11 @@ export default function ProjectAccordion({
                   <span className="block text-lg font-bold tracking-tight sm:text-xl">
                     {p.title}
                     <span
-                      aria-hidden
-                      className={`ml-2 inline-block size-1.5 rounded-full align-middle ${
-                        p.status === "wip" || p.status === "soon"
-                          ? "bg-amber-400"
-                          : p.status === "offline"
-                            ? "bg-red-500"
-                            : "bg-emerald-400"
-                      }`}
+                      role="img"
+                      aria-label={meta.label}
+                      title={meta.label}
+                      className="ml-2 inline-block size-1.5 rounded-full align-middle"
+                      style={{ backgroundColor: meta.color }}
                     />
                   </span>
                   {!open && (
