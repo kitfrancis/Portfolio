@@ -129,7 +129,7 @@ export default function ProjectAccordion({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="grid gap-5 pb-7 pl-0 sm:grid-cols-[1fr_rem] sm:pl-14">
+                  <div className="grid gap-5 pb-7 pl-0 sm:grid-cols-[1fr_16rem] sm:pl-14">
                     <div>
                       <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{p.description}</p>
 
