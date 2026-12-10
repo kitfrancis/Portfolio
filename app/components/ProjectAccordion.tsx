@@ -45,6 +45,41 @@ function SoonButton({ label }: { label: string }) {
   );
 }
 
+
+function ProjectPreview({ p }: { p: Item }) {
+  const src = p.imageUrl || "/images/nopp.png";
+  const isMobile = p.category?.toLowerCase() === "mobile";
+
+  if (isMobile) {
+    return (
+      <div className="mx-auto w-full max-w-[11rem] self-start rounded-[1.75rem] border-4 bg-card p-1.5 sm:mx-0 sm:justify-self-end">
+        <div className="overflow-hidden rounded-[1.25rem]">
+          <img src={src} alt={`${p.title} cover`} loading="lazy" className="aspect-[9/16] w-full object-cover" />
+        </div>
+      </div>
+    );
+  }
+
+  let host = "no live site yet";
+  try {
+    if (p.liveUrl) host = new URL(p.liveUrl).host;
+  } catch {}
+
+  return (
+    <div className="self-start overflow-hidden rounded-xl border bg-card">
+      <div className="flex items-center gap-1.5 border-b px-3 py-2">
+        <span className="size-2 rounded-full bg-muted-foreground/40" />
+        <span className="size-2 rounded-full bg-muted-foreground/40" />
+        <span className="size-2 rounded-full bg-muted-foreground/40" />
+        <span className="ml-2 truncate rounded bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+          {host}
+        </span>
+      </div>
+      <img src={src} alt={`${p.title} cover`} loading="lazy" className="aspect-video w-full object-cover" />
+    </div>
+  );
+}
+
 function ProjectLinks({ p }: { p: Item }) {
   const isMobile = p.category?.toLowerCase() === "mobile";
   const status = p.status ?? "live";
@@ -178,7 +213,8 @@ export default function ProjectAccordion({
                                             <ProjectLinks p={p} />
                     </div>
                     <div className=" flex flex-start overflow-hidden rounded-xl border bg-card">
-  <img
+  
+  <ProjectPreview p={p} /><img
     src={p.imageUrl || "/images/nopp.png"}
     alt={`${p.title} cover`}
     loading="lazy"
