@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, Code, Download } from "lucide-react";
 
 type Item = {
   id: string;
@@ -10,7 +12,40 @@ type Item = {
   imageUrl: string | null;
   category?: string | null;
   stack?: string[];
+  liveUrl?: string | null;
+  repoUrl?: string | null;
+  status?: string | null;
 };
+
+function ProjectLinks({ p }: { p: Item }) {
+  const isMobile = p.category?.toLowerCase() === "mobile";
+  const status = p.status ?? "live";
+
+  return (
+    <div className="mt-5 flex flex-wrap gap-3">
+      {status === "wip" ? (
+        <Button disabled className="rounded-lg font-mono text-xs">In progress</Button>
+      ) : status === "offline" ? (
+        <Button disabled className="rounded-lg font-mono text-xs">Offline</Button>
+      ) : p.liveUrl ? (
+        <Button asChild className="rounded-lg font-mono text-xs">
+          <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+            {isMobile ? "Download app" : "Live site"}
+            {isMobile ? <Download className="size-3.5" /> : <ExternalLink className="size-3.5" />}
+          </a>
+        </Button>
+      ) : null}
+
+      {p.repoUrl && (
+        <Button asChild variant="outline" className="rounded-lg font-mono text-xs">
+          <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">
+            <Code className="size-3.5" /> Source code
+          </a>
+        </Button>
+      )}
+    </div>
+  );
+}
 
 export default function ProjectAccordion({
   projects,
