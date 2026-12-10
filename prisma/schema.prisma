@@ -76,6 +76,7 @@ model project {
   category    String   @default("web")
   liveUrl     String?
   repoUrl     String?
+  status      String   @default("active")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
