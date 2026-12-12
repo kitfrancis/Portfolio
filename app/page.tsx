@@ -118,7 +118,6 @@ export default async function Home() {
     backendStacks,
     devOpsStacks,
     aiTools,
-    gameDevStacks,
     projects,
     experience,
     education,
@@ -130,7 +129,6 @@ export default async function Home() {
     safe("backend", prisma.backendStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("devops", prisma.devOpsStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("ai tools", prisma.aiTool.findMany({ orderBy: { createdAt: "desc" } })),
-    safe("game development", prisma.gameDevStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("projects", prisma.project.findMany({ orderBy: { createdAt: "desc" }, take: 3 })),
     safe("experience", prisma.experience.findMany({ orderBy: { createdAt: "desc" } })),
     safe("education", prisma.education.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] })),
@@ -171,7 +169,6 @@ export default async function Home() {
     backend: backendStacks,
     devOps: devOpsStacks,
     aiTools,
-    gameDevelopment: gameDevStacks,
   };
   const techStackGroups = TECH_STACK_CATEGORIES.map((category) => ({
     title: category.title,
