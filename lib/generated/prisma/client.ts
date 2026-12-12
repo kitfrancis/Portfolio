@@ -97,11 +97,6 @@ export type aiTool = Prisma.aiToolModel
  */
 export type Language = Prisma.LanguageModel
 /**
- * Model gameDevStack
- * 
- */
-export type gameDevStack = Prisma.gameDevStackModel
-/**
  * Model tool
  * 
  */

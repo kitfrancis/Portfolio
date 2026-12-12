@@ -395,7 +395,6 @@ export const ModelName = {
   mobileStack: 'mobileStack',
   aiTool: 'aiTool',
   Language: 'Language',
-  gameDevStack: 'gameDevStack',
   tool: 'tool',
   Bio: 'Bio',
   Experience: 'Experience',
@@ -418,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "project" | "frontendStack" | "backendStack" | "devOpsStack" | "mobileStack" | "aiTool" | "language" | "gameDevStack" | "tool" | "bio" | "experience" | "education" | "certification" | "pageView" | "visitorDay"
+    modelProps: "user" | "session" | "account" | "verification" | "project" | "frontendStack" | "backendStack" | "devOpsStack" | "mobileStack" | "aiTool" | "language" | "tool" | "bio" | "experience" | "education" | "certification" | "pageView" | "visitorDay"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1236,80 +1235,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    gameDevStack: {
-      payload: Prisma.$gameDevStackPayload<ExtArgs>
-      fields: Prisma.gameDevStackFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.gameDevStackFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.gameDevStackFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>
-        }
-        findFirst: {
-          args: Prisma.gameDevStackFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.gameDevStackFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>
-        }
-        findMany: {
-          args: Prisma.gameDevStackFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>[]
-        }
-        create: {
-          args: Prisma.gameDevStackCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>
-        }
-        createMany: {
-          args: Prisma.gameDevStackCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.gameDevStackCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>[]
-        }
-        delete: {
-          args: Prisma.gameDevStackDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>
-        }
-        update: {
-          args: Prisma.gameDevStackUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>
-        }
-        deleteMany: {
-          args: Prisma.gameDevStackDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.gameDevStackUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.gameDevStackUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>[]
-        }
-        upsert: {
-          args: Prisma.gameDevStackUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$gameDevStackPayload>
-        }
-        aggregate: {
-          args: Prisma.GameDevStackAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateGameDevStack>
-        }
-        groupBy: {
-          args: Prisma.gameDevStackGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.GameDevStackGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.gameDevStackCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.GameDevStackCountAggregateOutputType> | number
-        }
-      }
-    }
     tool: {
       payload: Prisma.$toolPayload<ExtArgs>
       fields: Prisma.toolFieldRefs
@@ -2002,16 +1927,6 @@ export const LanguageScalarFieldEnum = {
 export type LanguageScalarFieldEnum = (typeof LanguageScalarFieldEnum)[keyof typeof LanguageScalarFieldEnum]
 
 
-export const GameDevStackScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type GameDevStackScalarFieldEnum = (typeof GameDevStackScalarFieldEnum)[keyof typeof GameDevStackScalarFieldEnum]
-
-
 export const ToolScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2312,7 +2227,6 @@ export type GlobalOmitConfig = {
   mobileStack?: Prisma.mobileStackOmit
   aiTool?: Prisma.aiToolOmit
   language?: Prisma.LanguageOmit
-  gameDevStack?: Prisma.gameDevStackOmit
   tool?: Prisma.toolOmit
   bio?: Prisma.BioOmit
   experience?: Prisma.ExperienceOmit

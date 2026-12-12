@@ -29,9 +29,6 @@ async function deleteStackItem(category: StackCategory, id: string) {
     case "aiTools":
       await prisma.aiTool.delete({ where: { id } });
       break;
-    case "gameDevelopment":
-      await prisma.gameDevStack.delete({ where: { id } });
-      break;
   }
 }
 

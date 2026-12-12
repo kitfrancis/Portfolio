@@ -40,7 +40,6 @@ const EMPTY_STACK_ITEMS: Record<StackCategory, Stack[]> = {
   backend: [],
   devOps: [],
   aiTools: [],
-  gameDevelopment: [],
 };
 
 const EMPTY_NEW_STACK_ITEMS: Record<StackCategory, string> = {
@@ -50,7 +49,6 @@ const EMPTY_NEW_STACK_ITEMS: Record<StackCategory, string> = {
   backend: "",
   devOps: "",
   aiTools: "",
-  gameDevelopment: "",
 };
 
 type ExperienceItem = {

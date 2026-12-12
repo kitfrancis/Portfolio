@@ -23,8 +23,6 @@ async function findStackItems(category: StackCategory) {
       return prisma.devOpsStack.findMany({ orderBy: { createdAt: "desc" } });
     case "aiTools":
       return prisma.aiTool.findMany({ orderBy: { createdAt: "desc" } });
-    case "gameDevelopment":
-      return prisma.gameDevStack.findMany({ orderBy: { createdAt: "desc" } });
   }
 }
 
@@ -42,8 +40,6 @@ async function createStackItem(category: StackCategory, name: string) {
       return prisma.devOpsStack.create({ data: { name } });
     case "aiTools":
       return prisma.aiTool.create({ data: { name } });
-    case "gameDevelopment":
-      return prisma.gameDevStack.create({ data: { name } });
   }
 }
 

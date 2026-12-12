@@ -23,10 +23,6 @@ export const TECH_STACK_CATEGORIES = [
     key: "aiTools",
     title: "AI Tools",
   },
-  {
-    key: "gameDevelopment",
-    title: "Game Development",
-  },
 ] as const;
 
 export type StackCategory = (typeof TECH_STACK_CATEGORIES)[number]["key"];
