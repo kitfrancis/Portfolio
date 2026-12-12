@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Pencil, Camera, X } from "lucide-react";
+import { TECH_STACK_CATEGORIES, type StackCategory } from "@/lib/tech-stack";
 
 type Project = {
   id: string;
@@ -31,6 +32,26 @@ type Project = {
 };
 
 type Stack = { id: string; name: string };
+
+const EMPTY_STACK_ITEMS: Record<StackCategory, Stack[]> = {
+  languages: [],
+  frontend: [],
+  mobile: [],
+  backend: [],
+  devOps: [],
+  aiTools: [],
+  gameDevelopment: [],
+};
+
+const EMPTY_NEW_STACK_ITEMS: Record<StackCategory, string> = {
+  languages: "",
+  frontend: "",
+  mobile: "",
+  backend: "",
+  devOps: "",
+  aiTools: "",
+  gameDevelopment: "",
+};
 
 type ExperienceItem = {
   id: string;
@@ -203,12 +224,8 @@ export default function EditableHero({
   const [imagePreview, setImagePreview] = useState("");
   const [uploading, setUploading] = useState(false);
 
-  const [frontendStacks, setFrontendStacks] = useState<Stack[]>([]);
-  const [backendStacks, setBackendStacks] = useState<Stack[]>([]);
-  const [tools, setTools] = useState<Stack[]>([]);
-  const [newFrontend, setNewFrontend] = useState("");
-  const [newBackend, setNewBackend] = useState("");
-  const [newTool, setNewTool] = useState("");
+  const [stackItems, setStackItems] = useState<Record<StackCategory, Stack[]>>(EMPTY_STACK_ITEMS);
+  const [newStackItems, setNewStackItems] = useState<Record<StackCategory, string>>(EMPTY_NEW_STACK_ITEMS);
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [newProject, setNewProject] = useState(emptyProject);
@@ -246,19 +263,21 @@ export default function EditableHero({
   }, [open, session]);
 
   const fetchAll = async () => {
-    const [fe, be, toolItems, proj, bioData, exp, edu, certs] = await Promise.all([
-      getJson("/api/frontend-stack"),
-      getJson("/api/backend-stack"),
-      getJson("/api/tools"),
+    const [stackResponses, proj, bioData, exp, edu, certs] = await Promise.all([
+      Promise.all(
+        TECH_STACK_CATEGORIES.map((category) => getJson(`/api/tech-stack/${category.key}`))
+      ),
       getJson("/api/projects"),
       getJson("/api/bio"),
       getJson("/api/experience"),
       getJson("/api/education"),
       getJson("/api/certifications"),
     ]);
-    setFrontendStacks(cleanList<Stack>(fe));
-    setBackendStacks(cleanList<Stack>(be));
-    setTools(cleanList<Stack>(toolItems));
+    const nextStackItems = { ...EMPTY_STACK_ITEMS };
+    TECH_STACK_CATEGORIES.forEach((category, index) => {
+      nextStackItems[category.key] = cleanList<Stack>(stackResponses[index]);
+    });
+    setStackItems(nextStackItems);
     setProjects(cleanList<Project>(proj));
     setExperiences(sortExperience(cleanList<ExperienceItem>(exp)));
     setEducation(cleanList<EducationItem>(edu).sort((a, b) => a.sortOrder - b.sortOrder));
@@ -378,79 +397,38 @@ export default function EditableHero({
     }
   };
 
-  const addFrontend = async () => {
-    if (!newFrontend.trim()) return;
-    const res = await fetch("/api/frontend-stack", {
+  const addStackItem = async (category: StackCategory) => {
+    const name = newStackItems[category].trim();
+    if (!name) return;
+    const res = await fetch(`/api/tech-stack/${category}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: newFrontend }),
+      body: JSON.stringify({ name }),
     });
     const created = await res.json().catch(() => null);
     if (!res.ok || !created?.id) {
-      toast.error("Failed to add frontend stack");
+      toast.error(created?.error || "Failed to add stack item");
       return;
     }
-    setFrontendStacks((prev) => [created, ...prev.filter((s) => s.id !== created.id)]);
-    setNewFrontend("");
-    toast.success("Frontend stack added!");
+    setStackItems((prev) => ({
+      ...prev,
+      [category]: [created, ...prev[category].filter((item) => item.id !== created.id)],
+    }));
+    setNewStackItems((prev) => ({ ...prev, [category]: "" }));
+    toast.success("Stack item added!");
     router.refresh();
   };
 
-  const deleteFrontend = async (id: string) => {
-    await fetch(`/api/frontend-stack/${id}`, { method: "DELETE" });
-    setFrontendStacks((prev) => prev.filter((s) => s.id !== id));
-    await fetchAll();
-    toast.success("Deleted!");
-    router.refresh();
-  };
-
-  const addBackend = async () => {
-    if (!newBackend.trim()) return;
-    const res = await fetch("/api/backend-stack", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: newBackend }),
-    });
-    const created = await res.json().catch(() => null);
-    if (!res.ok || !created?.id) {
-      toast.error("Failed to add backend stack");
+  const deleteStackItem = async (category: StackCategory, id: string) => {
+    const res = await fetch(`/api/tech-stack/${category}/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      toast.error("Failed to delete stack item");
       return;
     }
-    setBackendStacks((prev) => [created, ...prev.filter((s) => s.id !== created.id)]);
-    setNewBackend("");
-    toast.success("Backend stack added!");
-    router.refresh();
-  };
-
-  const deleteBackend = async (id: string) => {
-    await fetch(`/api/backend-stack/${id}`, { method: "DELETE" });
-    setBackendStacks((prev) => prev.filter((s) => s.id !== id));
-    await fetchAll();
-    toast.success("Deleted!");
-    router.refresh();
-  };
-
-  const addTool = async () => {
-    if (!newTool.trim()) return;
-    const res = await fetch("/api/tools", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: newTool }),
-    });
-    const created = await res.json().catch(() => null);
-    if (!res.ok || !created?.id) {
-      toast.error(created?.error || "Failed to add tool");
-      return;
-    }
-    setTools((prev) => [created, ...prev.filter((tool) => tool.id !== created.id)]);
-    setNewTool("");
-    toast.success("Tool added!");
-    router.refresh();
-  };
-
-  const deleteTool = async (id: string) => {
-    await fetch(`/api/tools/${id}`, { method: "DELETE" });
-    setTools((prev) => prev.filter((tool) => tool.id !== id));
+    setStackItems((prev) => ({
+      ...prev,
+      [category]: prev[category].filter((item) => item.id !== id),
+    }));
     await fetchAll();
     toast.success("Deleted!");
     router.refresh();
@@ -964,89 +942,42 @@ export default function EditableHero({
 
                 {/* Stack Tab */}
                 <TabsContent value="stack" className="mt-0 flex min-w-0 flex-col gap-6">
-                  <div>
-                    <p className={`${labelClass} mb-2`}>Frontend</p>
-                    <div className="mb-3 flex gap-2">
-                      <input
-                        className={`${field} flex-1`}
-                        placeholder="e.g. React"
-                        aria-label="New frontend skill"
-                        value={newFrontend}
-                        onChange={(e) => setNewFrontend(e.target.value)}
-                      />
-                      <Button onClick={addFrontend} className="shrink-0">Add</Button>
+                  {TECH_STACK_CATEGORIES.map((category) => (
+                    <div key={category.key}>
+                      <p className={`${labelClass} mb-2`}>{category.title}</p>
+                      <div className="mb-3 flex gap-2">
+                        <input
+                          className={`${field} flex-1`}
+                          placeholder={`Add to ${category.title}`}
+                          aria-label={`New ${category.title} item`}
+                          value={newStackItems[category.key]}
+                          onChange={(e) =>
+                            setNewStackItems((prev) => ({
+                              ...prev,
+                              [category.key]: e.target.value,
+                            }))
+                          }
+                        />
+                        <Button onClick={() => addStackItem(category.key)} className="shrink-0">
+                          Add
+                        </Button>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {stackItems[category.key].map((item) => (
+                          <span key={item.id} className={chipClass}>
+                            {item.name}
+                            <button
+                              onClick={() => deleteStackItem(category.key, item.id)}
+                              aria-label={`Remove ${item.name}`}
+                              className="text-red-500 transition hover:text-red-400"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {frontendStacks.map((s) => (
-                        <span key={s.id} className={chipClass}>
-                          {s.name}
-                          <button
-                            onClick={() => deleteFrontend(s.id)}
-                            aria-label={`Remove ${s.name}`}
-                            className="text-red-500 transition hover:text-red-400"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className={`${labelClass} mb-2`}>Backend & database</p>
-                    <div className="mb-3 flex gap-2">
-                      <input
-                        className={`${field} flex-1`}
-                        placeholder="e.g. Node.js"
-                        aria-label="New backend skill"
-                        value={newBackend}
-                        onChange={(e) => setNewBackend(e.target.value)}
-                      />
-                      <Button onClick={addBackend} className="shrink-0">Add</Button>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {backendStacks.map((s) => (
-                        <span key={s.id} className={chipClass}>
-                          {s.name}
-                          <button
-                            onClick={() => deleteBackend(s.id)}
-                            aria-label={`Remove ${s.name}`}
-                            className="text-red-500 transition hover:text-red-400"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className={`${labelClass} mb-2`}>Tools</p>
-                    <div className="mb-3 flex gap-2">
-                      <input
-                        className={`${field} flex-1`}
-                        placeholder="e.g. Docker"
-                        aria-label="New tool"
-                        value={newTool}
-                        onChange={(e) => setNewTool(e.target.value)}
-                      />
-                      <Button onClick={addTool} className="shrink-0">Add</Button>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {tools.map((tool) => (
-                        <span key={tool.id} className={chipClass}>
-                          {tool.name}
-                          <button
-                            onClick={() => deleteTool(tool.id)}
-                            aria-label={`Remove ${tool.name}`}
-                            className="text-red-500 transition hover:text-red-400"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  ))}
                 </TabsContent>
 
                 {/* Projects Tab */}

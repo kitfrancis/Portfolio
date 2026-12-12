@@ -62,6 +62,8 @@ export const ModelName = {
   mobileStack: 'mobileStack',
   aiTool: 'aiTool',
   Language: 'Language',
+  gameDevStack: 'gameDevStack',
+  tool: 'tool',
   Bio: 'Bio',
   Experience: 'Experience',
   Education: 'Education',
@@ -219,6 +221,26 @@ export const LanguageScalarFieldEnum = {
 } as const
 
 export type LanguageScalarFieldEnum = (typeof LanguageScalarFieldEnum)[keyof typeof LanguageScalarFieldEnum]
+
+
+export const GameDevStackScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameDevStackScalarFieldEnum = (typeof GameDevStackScalarFieldEnum)[keyof typeof GameDevStackScalarFieldEnum]
+
+
+export const ToolScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
 
 
 export const BioScalarFieldEnum = {

@@ -6,6 +6,7 @@ import LoginPopover from "./components/LoginPopover";
 import EditableHero from "./components/editableHero";
 import ScrollExtras from "./components/ScrollExtras";
 import ProjectAccordion from "./components/ProjectAccordion";
+import { TECH_STACK_CATEGORIES } from "@/lib/tech-stack";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -96,37 +97,6 @@ const typeClass = (type: string) => {
   return TYPE_CLASSES[key ?? "Project"];
 };
 
-const TECH_STACK_GROUPS = [
-  {
-    title: "Languages",
-    items: ["JavaScript", "TypeScript", "Python"],
-  },
-  {
-    title: "Frontend",
-    items: ["Next.js", "Vite", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "ShadcnUI"],
-  },
-  {
-    title: "Mobile",
-    items: ["React Native", "Flutter"],
-  },
-  {
-    title: "Backend & Databases",
-    items: ["Node.js", "Convex", "Prisma", "PostgreSQL", "MySQL", "MongoDB"],
-  },
-  {
-    title: "DevOps & Tools",
-    items: ["Git", "GitHub", "Docker", "Vercel", "npm", "VS Code", "Figma"],
-  },
-  {
-    title: "AI Tools",
-    items: ["Copilot", "Claude"],
-  },
-  {
-    title: "Game Development",
-    items: ["Unity"],
-  },
-] as const;
-
 async function safe<T>(label: string, query: Promise<T[]>): Promise<T[]> {
   try {
     return await query;
@@ -140,8 +110,27 @@ const sectionLabel = "mb-7 flex items-center gap-3 font-mono text-xs uppercase t
 const rule = "h-px flex-1 bg-border";
 
 export default async function Home() {
-  const [bio, projects, experience, education] = await Promise.all([
+  const [
+    bio,
+    languages,
+    frontendStacks,
+    mobileStacks,
+    backendStacks,
+    devOpsStacks,
+    aiTools,
+    gameDevStacks,
+    projects,
+    experience,
+    education,
+  ] = await Promise.all([
     safe("bio", prisma.bio.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("languages", prisma.language.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("frontend", prisma.frontendStack.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("mobile", prisma.mobileStack.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("backend", prisma.backendStack.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("devops", prisma.devOpsStack.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("ai tools", prisma.aiTool.findMany({ orderBy: { createdAt: "desc" } })),
+    safe("game development", prisma.gameDevStack.findMany({ orderBy: { createdAt: "desc" } })),
     safe("projects", prisma.project.findMany({ orderBy: { createdAt: "desc" }, take: 3 })),
     safe("experience", prisma.experience.findMany({ orderBy: { createdAt: "desc" } })),
     safe("education", prisma.education.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] })),
@@ -175,6 +164,22 @@ export default async function Home() {
     }
   }
   const academicJourney = education.length > 0 ? education : EDUCATION;
+  const stackItems = {
+    languages,
+    frontend: frontendStacks,
+    mobile: mobileStacks,
+    backend: backendStacks,
+    devOps: devOpsStacks,
+    aiTools,
+    gameDevelopment: gameDevStacks,
+  };
+  const techStackGroups = TECH_STACK_CATEGORIES.map((category) => ({
+    title: category.title,
+    items:
+      stackItems[category.key].length > 0
+        ? stackItems[category.key].map((item) => item.name)
+        : category.defaultItems,
+  }));
 
   return (
     <main className="min-h-screen scroll-smooth">
@@ -328,7 +333,7 @@ export default async function Home() {
               Capabilities <span className={rule} />
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              {TECH_STACK_GROUPS.map((g) => (
+              {techStackGroups.map((g) => (
                 <div
                   key={g.title}
                   className="rounded-2xl border bg-card p-5"
