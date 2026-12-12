@@ -96,6 +96,37 @@ const typeClass = (type: string) => {
   return TYPE_CLASSES[key ?? "Project"];
 };
 
+const TECH_STACK_GROUPS = [
+  {
+    title: "Languages",
+    items: ["JavaScript", "TypeScript", "Python"],
+  },
+  {
+    title: "Frontend",
+    items: ["Next.js", "Vite", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "ShadcnUI"],
+  },
+  {
+    title: "Mobile",
+    items: ["React Native", "Flutter"],
+  },
+  {
+    title: "Backend & Databases",
+    items: ["Node.js", "Convex", "Prisma", "PostgreSQL", "MySQL", "MongoDB"],
+  },
+  {
+    title: "DevOps & Tools",
+    items: ["Git", "GitHub", "Docker", "Vercel", "npm", "VS Code", "Figma"],
+  },
+  {
+    title: "AI Tools",
+    items: ["Copilot", "Claude"],
+  },
+  {
+    title: "Game Development",
+    items: ["Unity"],
+  },
+] as const;
+
 async function safe<T>(label: string, query: Promise<T[]>): Promise<T[]> {
   try {
     return await query;
@@ -109,11 +140,8 @@ const sectionLabel = "mb-7 flex items-center gap-3 font-mono text-xs uppercase t
 const rule = "h-px flex-1 bg-border";
 
 export default async function Home() {
-  const [bio, frontendStacks, backendStacks, tools, projects, experience, education] = await Promise.all([
+  const [bio, projects, experience, education] = await Promise.all([
     safe("bio", prisma.bio.findMany({ orderBy: { createdAt: "desc" } })),
-    safe("frontend", prisma.frontendStack.findMany({ orderBy: { createdAt: "desc" } })),
-    safe("backend", prisma.backendStack.findMany({ orderBy: { createdAt: "desc" } })),
-    safe("tools", prisma.tool.findMany({ orderBy: { createdAt: "desc" } })),
     safe("projects", prisma.project.findMany({ orderBy: { createdAt: "desc" }, take: 3 })),
     safe("experience", prisma.experience.findMany({ orderBy: { createdAt: "desc" } })),
     safe("education", prisma.education.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] })),
@@ -147,11 +175,6 @@ export default async function Home() {
     }
   }
   const academicJourney = education.length > 0 ? education : EDUCATION;
-  const groups = [
-    { title: "Frontend", items: frontendStacks },
-    { title: "Backend & database", items: backendStacks },
-    { title: "Tools", items: tools },
-  ];
 
   return (
     <main className="min-h-screen scroll-smooth">
@@ -305,30 +328,24 @@ export default async function Home() {
               Capabilities <span className={rule} />
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              {groups.map((g) => (
+              {TECH_STACK_GROUPS.map((g) => (
                 <div
                   key={g.title}
-                  className={`rounded-2xl border bg-card p-5 ${
-                    g.title === "Tools" ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : ""
-                  }`}
+                  className="rounded-2xl border bg-card p-5"
                 >
                   <h3 className="flex items-center justify-between text-sm font-bold">
                     {g.title}
                     <span className="font-mono text-xs font-normal text-muted-foreground">{g.items.length}</span>
                   </h3>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {g.items.length > 0 ? (
-                      g.items.map((s) => (
-                        <span
-                          key={s.id}
-                          className="rounded-md border px-2.5 py-1 font-mono text-xs text-muted-foreground transition hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400"
-                        >
-                          {s.name}
-                        </span>
-                      ))
-                    ) : (
-                      <p className="text-sm text-muted-foreground">Nothing added yet.</p>
-                    )}
+                    {g.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-md border px-2.5 py-1 font-mono text-xs text-muted-foreground transition hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               ))}
