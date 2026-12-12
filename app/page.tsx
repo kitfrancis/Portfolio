@@ -175,10 +175,7 @@ export default async function Home() {
   };
   const techStackGroups = TECH_STACK_CATEGORIES.map((category) => ({
     title: category.title,
-    items:
-      stackItems[category.key].length > 0
-        ? stackItems[category.key].map((item) => item.name)
-        : category.defaultItems,
+    items: stackItems[category.key].map((item) => item.name),
   }));
 
   return (
