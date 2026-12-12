@@ -53,10 +53,25 @@ export type frontendStack = Prisma.frontendStackModel
  */
 export type backendStack = Prisma.backendStackModel
 /**
- * Model tool
+ * Model devOpsStack
  * 
  */
-export type tool = Prisma.toolModel
+export type devOpsStack = Prisma.devOpsStackModel
+/**
+ * Model mobileStack
+ * 
+ */
+export type mobileStack = Prisma.mobileStackModel
+/**
+ * Model aiTool
+ * 
+ */
+export type aiTool = Prisma.aiToolModel
+/**
+ * Model Language
+ * 
+ */
+export type Language = Prisma.LanguageModel
 /**
  * Model Bio
  * 

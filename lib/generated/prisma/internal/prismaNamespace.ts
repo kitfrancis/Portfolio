@@ -391,7 +391,10 @@ export const ModelName = {
   project: 'project',
   frontendStack: 'frontendStack',
   backendStack: 'backendStack',
-  tool: 'tool',
+  devOpsStack: 'devOpsStack',
+  mobileStack: 'mobileStack',
+  aiTool: 'aiTool',
+  Language: 'Language',
   Bio: 'Bio',
   Experience: 'Experience',
   Education: 'Education',
@@ -413,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "project" | "frontendStack" | "backendStack" | "tool" | "bio" | "experience" | "education" | "certification" | "pageView" | "visitorDay"
+    modelProps: "user" | "session" | "account" | "verification" | "project" | "frontendStack" | "backendStack" | "devOpsStack" | "mobileStack" | "aiTool" | "language" | "bio" | "experience" | "education" | "certification" | "pageView" | "visitorDay"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -935,77 +938,299 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    tool: {
-      payload: Prisma.$toolPayload<ExtArgs>
-      fields: Prisma.toolFieldRefs
+    devOpsStack: {
+      payload: Prisma.$devOpsStackPayload<ExtArgs>
+      fields: Prisma.devOpsStackFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.toolFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload> | null
+          args: Prisma.devOpsStackFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.toolFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+          args: Prisma.devOpsStackFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>
         }
         findFirst: {
-          args: Prisma.toolFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload> | null
+          args: Prisma.devOpsStackFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.toolFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+          args: Prisma.devOpsStackFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>
         }
         findMany: {
-          args: Prisma.toolFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>[]
+          args: Prisma.devOpsStackFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>[]
         }
         create: {
-          args: Prisma.toolCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+          args: Prisma.devOpsStackCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>
         }
         createMany: {
-          args: Prisma.toolCreateManyArgs<ExtArgs>
+          args: Prisma.devOpsStackCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.toolCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>[]
+          args: Prisma.devOpsStackCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>[]
         }
         delete: {
-          args: Prisma.toolDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+          args: Prisma.devOpsStackDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>
         }
         update: {
-          args: Prisma.toolUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+          args: Prisma.devOpsStackUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>
         }
         deleteMany: {
-          args: Prisma.toolDeleteManyArgs<ExtArgs>
+          args: Prisma.devOpsStackDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.toolUpdateManyArgs<ExtArgs>
+          args: Prisma.devOpsStackUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.toolUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>[]
+          args: Prisma.devOpsStackUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>[]
         }
         upsert: {
-          args: Prisma.toolUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$toolPayload>
+          args: Prisma.devOpsStackUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devOpsStackPayload>
         }
         aggregate: {
-          args: Prisma.ToolAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTool>
+          args: Prisma.DevOpsStackAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDevOpsStack>
         }
         groupBy: {
-          args: Prisma.toolGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ToolGroupByOutputType>[]
+          args: Prisma.devOpsStackGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DevOpsStackGroupByOutputType>[]
         }
         count: {
-          args: Prisma.toolCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ToolCountAggregateOutputType> | number
+          args: Prisma.devOpsStackCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DevOpsStackCountAggregateOutputType> | number
+        }
+      }
+    }
+    mobileStack: {
+      payload: Prisma.$mobileStackPayload<ExtArgs>
+      fields: Prisma.mobileStackFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.mobileStackFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.mobileStackFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>
+        }
+        findFirst: {
+          args: Prisma.mobileStackFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.mobileStackFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>
+        }
+        findMany: {
+          args: Prisma.mobileStackFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>[]
+        }
+        create: {
+          args: Prisma.mobileStackCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>
+        }
+        createMany: {
+          args: Prisma.mobileStackCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.mobileStackCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>[]
+        }
+        delete: {
+          args: Prisma.mobileStackDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>
+        }
+        update: {
+          args: Prisma.mobileStackUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>
+        }
+        deleteMany: {
+          args: Prisma.mobileStackDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.mobileStackUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.mobileStackUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>[]
+        }
+        upsert: {
+          args: Prisma.mobileStackUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$mobileStackPayload>
+        }
+        aggregate: {
+          args: Prisma.MobileStackAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMobileStack>
+        }
+        groupBy: {
+          args: Prisma.mobileStackGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MobileStackGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.mobileStackCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MobileStackCountAggregateOutputType> | number
+        }
+      }
+    }
+    aiTool: {
+      payload: Prisma.$aiToolPayload<ExtArgs>
+      fields: Prisma.aiToolFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.aiToolFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.aiToolFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>
+        }
+        findFirst: {
+          args: Prisma.aiToolFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.aiToolFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>
+        }
+        findMany: {
+          args: Prisma.aiToolFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>[]
+        }
+        create: {
+          args: Prisma.aiToolCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>
+        }
+        createMany: {
+          args: Prisma.aiToolCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.aiToolCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>[]
+        }
+        delete: {
+          args: Prisma.aiToolDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>
+        }
+        update: {
+          args: Prisma.aiToolUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>
+        }
+        deleteMany: {
+          args: Prisma.aiToolDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.aiToolUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.aiToolUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>[]
+        }
+        upsert: {
+          args: Prisma.aiToolUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$aiToolPayload>
+        }
+        aggregate: {
+          args: Prisma.AiToolAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiTool>
+        }
+        groupBy: {
+          args: Prisma.aiToolGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiToolGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.aiToolCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiToolCountAggregateOutputType> | number
+        }
+      }
+    }
+    Language: {
+      payload: Prisma.$LanguagePayload<ExtArgs>
+      fields: Prisma.LanguageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LanguageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LanguageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>
+        }
+        findFirst: {
+          args: Prisma.LanguageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LanguageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>
+        }
+        findMany: {
+          args: Prisma.LanguageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>[]
+        }
+        create: {
+          args: Prisma.LanguageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>
+        }
+        createMany: {
+          args: Prisma.LanguageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LanguageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>[]
+        }
+        delete: {
+          args: Prisma.LanguageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>
+        }
+        update: {
+          args: Prisma.LanguageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>
+        }
+        deleteMany: {
+          args: Prisma.LanguageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LanguageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LanguageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>[]
+        }
+        upsert: {
+          args: Prisma.LanguageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagePayload>
+        }
+        aggregate: {
+          args: Prisma.LanguageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLanguage>
+        }
+        groupBy: {
+          args: Prisma.LanguageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LanguageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LanguageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LanguageCountAggregateOutputType> | number
         }
       }
     }
@@ -1587,14 +1812,44 @@ export const BackendStackScalarFieldEnum = {
 export type BackendStackScalarFieldEnum = (typeof BackendStackScalarFieldEnum)[keyof typeof BackendStackScalarFieldEnum]
 
 
-export const ToolScalarFieldEnum = {
+export const DevOpsStackScalarFieldEnum = {
   id: 'id',
   name: 'name',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
+export type DevOpsStackScalarFieldEnum = (typeof DevOpsStackScalarFieldEnum)[keyof typeof DevOpsStackScalarFieldEnum]
+
+
+export const MobileStackScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MobileStackScalarFieldEnum = (typeof MobileStackScalarFieldEnum)[keyof typeof MobileStackScalarFieldEnum]
+
+
+export const AiToolScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AiToolScalarFieldEnum = (typeof AiToolScalarFieldEnum)[keyof typeof AiToolScalarFieldEnum]
+
+
+export const LanguageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LanguageScalarFieldEnum = (typeof LanguageScalarFieldEnum)[keyof typeof LanguageScalarFieldEnum]
 
 
 export const BioScalarFieldEnum = {
@@ -1883,7 +2138,10 @@ export type GlobalOmitConfig = {
   project?: Prisma.projectOmit
   frontendStack?: Prisma.frontendStackOmit
   backendStack?: Prisma.backendStackOmit
-  tool?: Prisma.toolOmit
+  devOpsStack?: Prisma.devOpsStackOmit
+  mobileStack?: Prisma.mobileStackOmit
+  aiTool?: Prisma.aiToolOmit
+  language?: Prisma.LanguageOmit
   bio?: Prisma.BioOmit
   experience?: Prisma.ExperienceOmit
   education?: Prisma.EducationOmit

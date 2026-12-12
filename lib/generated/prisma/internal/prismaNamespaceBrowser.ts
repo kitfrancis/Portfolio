@@ -58,7 +58,10 @@ export const ModelName = {
   project: 'project',
   frontendStack: 'frontendStack',
   backendStack: 'backendStack',
-  tool: 'tool',
+  devOpsStack: 'devOpsStack',
+  mobileStack: 'mobileStack',
+  aiTool: 'aiTool',
+  Language: 'Language',
   Bio: 'Bio',
   Experience: 'Experience',
   Education: 'Education',
@@ -178,14 +181,44 @@ export const BackendStackScalarFieldEnum = {
 export type BackendStackScalarFieldEnum = (typeof BackendStackScalarFieldEnum)[keyof typeof BackendStackScalarFieldEnum]
 
 
-export const ToolScalarFieldEnum = {
+export const DevOpsStackScalarFieldEnum = {
   id: 'id',
   name: 'name',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
+export type DevOpsStackScalarFieldEnum = (typeof DevOpsStackScalarFieldEnum)[keyof typeof DevOpsStackScalarFieldEnum]
+
+
+export const MobileStackScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MobileStackScalarFieldEnum = (typeof MobileStackScalarFieldEnum)[keyof typeof MobileStackScalarFieldEnum]
+
+
+export const AiToolScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AiToolScalarFieldEnum = (typeof AiToolScalarFieldEnum)[keyof typeof AiToolScalarFieldEnum]
+
+
+export const LanguageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LanguageScalarFieldEnum = (typeof LanguageScalarFieldEnum)[keyof typeof LanguageScalarFieldEnum]
 
 
 export const BioScalarFieldEnum = {
